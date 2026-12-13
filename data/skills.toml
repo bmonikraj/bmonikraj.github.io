@@ -1,0 +1,42 @@
+# data/skills.toml
+# Shown on the "Skills and Experience" page, one card per [[group]], in file order.
+
+[[group]]
+name = "Areas"
+items = [
+    "Multi Agent Systems",
+    "Generative AI",
+    "Machine learning",
+    "Deep learning",
+    "Privacy Preserving ML",
+    "Distributed Computing",
+    "Cloud Computing",
+    "Search Engineering and Information Retrieval",
+    "Blockchain",
+    "System Design",
+    "Observability and Monitoring"
+]
+
+[[group]]
+name = "Programming languages"
+items = ["Python", "Rust", "Golang", "Java", "C++", "Javascript", "SQL"]
+
+[[group]]
+name = "Frameworks"
+items = [
+    "PyTorch, TensorFlow, HF Transformers, scikit-learn, OpenCV",
+    "ONNX, NVIDIA Triton, Ray",
+    "Spark, Dask, NumPy, pandas, Polars",
+    "FastAPI, Axum, Gin, Fiber, Spring, Vert.x",
+    "Solidity",
+]
+
+[[group]]
+name = "Software and tools"
+items = [
+    "Git",
+    "PostgreSQL, MySQL, MongoDB, DGraph, NoSQL and Graph DB",
+    "Docker and Kubernetes",
+    "AWS, GCP, Azure",
+    "Kafka, NATS",
+]

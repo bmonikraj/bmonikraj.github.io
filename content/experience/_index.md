@@ -1,5 +1,5 @@
 +++
-title = "Experience"
+title = "Career"
 description = "Industry and research roles"
 sort_by = "date"
 template = "experience.html"

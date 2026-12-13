@@ -1,7 +1,10 @@
 # Research interests shown on the home page; keep to a few focused themes.
 interests = [
-  "Generative AI and deep learning",
-  "Multi agent systems",
-  "Distributed optimization and learning",
-  "Cooperative learning",
+  "Multi Agent Systems and Cooperation",
+  "Generative AI and Deep learning",
+  "Optimization and Learning Theory",
+  "Distributed Algorithms and Computing",
+  "Algorithmic Game Theory, Geometry, Algorithms",
+  "Software Engineering and Development",
+  "System Design and Architecture"
 ]

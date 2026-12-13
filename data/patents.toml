@@ -1,4 +1,9 @@
+# data/patents.toml
+# One [[patent]] per patent. Fields: title, pub_year, venue (the patent office),
+# author (wrap your own name in *asterisks* to bold it), abstract, url.
+
 [[patent]]
+venue = "United States Patent and Trademark Office (USPTO)"
 title = "Systems and methods for federated learning using distributed messaging with entitlements for anonymous computation and secure delivery of model"
 pub_year = 2025
 author = [
@@ -11,6 +16,7 @@ abstract = "A method may include an aggregator node in a distributed computer ne
 url = "https://patents.google.com/patent/US12333400B2/en"
 
 [[patent]]
+venue = "United States Patent and Trademark Office (USPTO)"
 title = "Systems and methods for federated learning using peer-to-peer networks"
 pub_year = 2022
 author = [
@@ -23,6 +29,7 @@ abstract = "Systems and methods for federated learning using peer-to-peer networ
 url = "https://patents.google.com/patent/US20220245528A1/en"
 
 [[patent]]
+venue = "United States Patent and Trademark Office (USPTO)"
 title = "Systems and methods for reward-driven federated learning"
 pub_year = 2022
 author = [
@@ -33,6 +40,7 @@ abstract = "Systems and methods for federated learning based on a reward-driven 
 url = "https://patents.google.com/patent/US20220391779A1/en"
 
 [[patent]]
+venue = "United States Patent and Trademark Office (USPTO)"
 title = "SYSTEMS AND METHODS FOR GENERATING SYNTHETIC DATA USING FEDERATED, COLLABORATIVE, PRIVACY PRESERVING MODELS"
 pub_year = 2023
 author = [
@@ -51,6 +59,7 @@ abstract = "Systems and methods for generating synthetic data using federated, c
 url = "https://patents.google.com/patent/US20230090398A1/en"
 
 [[patent]]
+venue = "United States Patent and Trademark Office (USPTO)"
 title = "Systems and methods for privacy preserving, network analytics, and anomaly detection on decentralized, private, permissioned distributed ledger networks"
 pub_year = 2023
 author = [

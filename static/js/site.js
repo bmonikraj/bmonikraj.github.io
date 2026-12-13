@@ -1,4 +1,4 @@
-// Site-wide behaviour: dark-mode toggle, mobile menu and navbar elevation.
+// Site-wide behaviour: dark-mode toggle, mobile menu, navbar elevation and tabs.
 // Loaded with `defer` from base.html.
 // (The initial dark-mode class is set by a tiny inline script in <head> so
 // the page never flashes the wrong theme.)
@@ -43,4 +43,43 @@
         setNavElevation();
         window.addEventListener('scroll', setNavElevation, { passive: true });
     }
+
+    // Tabs: [data-tabs] holds a role="tablist" of buttons, each controlling a
+    // role="tabpanel". The open tab follows the URL hash (#patents), so a tab
+    // can be linked to directly. Arrow keys, Home and End move between tabs.
+    document.querySelectorAll('[data-tabs]').forEach((tabs) => {
+        const buttons = Array.from(tabs.querySelectorAll('[role="tab"]'));
+        const panels = buttons.map(b => document.getElementById(b.getAttribute('aria-controls')));
+        if (!buttons.length || panels.includes(null)) return;
+
+        const select = (index, { focus = false, updateHash = false } = {}) => {
+            buttons.forEach((button, i) => {
+                const on = i === index;
+                button.setAttribute('aria-selected', on);
+                button.tabIndex = on ? 0 : -1;
+                panels[i].hidden = !on;
+            });
+            if (focus) buttons[index].focus();
+            if (updateHash) history.replaceState(null, '', '#' + panels[index].id);
+        };
+        const indexFromHash = () => panels.findIndex(p => '#' + p.id === window.location.hash);
+
+        select(Math.max(indexFromHash(), 0));
+        tabs.classList.add('is-ready');
+
+        buttons.forEach((button, i) => {
+            button.addEventListener('click', () => select(i, { updateHash: true }));
+            button.addEventListener('keydown', (e) => {
+                const last = buttons.length - 1;
+                const next = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[e.key];
+                if (next === undefined) return;
+                e.preventDefault();
+                select(next, { focus: true, updateHash: true });
+            });
+        });
+        window.addEventListener('hashchange', () => {
+            const i = indexFromHash();
+            if (i >= 0) select(i);
+        });
+    });
 })();

@@ -1,5 +1,4 @@
 {% extends "section-page.html" %}
-{% import "macros/icons.html" as icons %}
 {% import "macros/content.html" as content %}
 
 {% block page_class %}page-publications{% endblock page_class %}
@@ -7,60 +6,42 @@
 {% block section_body %}
 {% set publications = load_data(path="data/publications.toml") %}
 {% set patents = load_data(path="data/patents.toml") %}
-<section class="publications-list" aria-labelledby="papers">
-    <h2 class="list-group-title" id="papers">Papers</h2>
-    {% for pub in publications.publication | sort(attribute="date") | reverse %}
-    {% set type = pub.venue_type | default(value="preprint") %}
-    {% if type == "preprint" %}{% set badge_icon = "flask" %}{% set badge_title = "Preprint — not yet peer-reviewed" %}
-    {% elif type == "workshop" %}{% set badge_icon = "chalkboard-user" %}{% set badge_title = "Workshop paper" %}
-    {% else %}{% set badge_icon = "award" %}{% set badge_title = "Peer-reviewed " ~ type %}{% endif %}
-    <article class="publication-item">
-        <header class="publication-header">
-            <h3 class="publication-title">{{ pub.title }}</h3>
+{% set papers = publications.publication | sort(attribute="date") | reverse %}
+{% set n_preprint = publications.publication | filter(attribute="venue_type", value="preprint") | length %}
+{% set n_peer = publications.publication | length - n_preprint %}
 
-            <div class="publication-meta">
-                <span class="publication-year">{{ pub.date | split(pat="-") | first }}</span>
-                <span class="publication-venue is-{{ type }}" title="{{ badge_title }}">
-                    {{ icons::icon(name=badge_icon) }} {{ pub.venue }}
-                </span>
-                {% if pub.volume %}<span class="publication-volume">Vol. {{ pub.volume }}</span>{% endif %}
-                {% if pub.pages %}<span class="publication-volume">pp. {{ pub.pages }}</span>{% endif %}
-            </div>
+<div class="tabs" data-tabs>
+    <div class="tab-list" role="tablist" aria-label="Publication type">
+        <button type="button" role="tab" id="tab-peer-reviewed" aria-controls="peer-reviewed" aria-selected="true">Papers (peer reviewed)<span class="tab-count">{{ n_peer }}</span></button>
+        <button type="button" role="tab" id="tab-preprints" aria-controls="preprints" aria-selected="false" tabindex="-1">Papers (pre-print)<span class="tab-count">{{ n_preprint }}</span></button>
+        {% if patents.patent %}<button type="button" role="tab" id="tab-patents" aria-controls="patents" aria-selected="false" tabindex="-1">Patents<span class="tab-count">{{ patents.patent | length }}</span></button>{% endif %}
+    </div>
 
-            {{ content::authors(list=pub.author) }}
-        </header>
+    <section class="tab-panel publications-list" id="peer-reviewed" role="tabpanel" aria-labelledby="tab-peer-reviewed">
+        <h2 class="list-group-title tab-panel-title">Papers (peer reviewed)</h2>
+        {% for pub in papers %}{% if pub.venue_type != "preprint" %}{{ content::paper(pub=pub) }}{% endif %}{% endfor %}
+    </section>
 
-        {% if pub.abstract %}{{ content::abstract(text=pub.abstract) }}{% endif %}
+    <section class="tab-panel publications-list" id="preprints" role="tabpanel" aria-labelledby="tab-preprints">
+        <h2 class="list-group-title tab-panel-title">Papers (pre-print)</h2>
+        {% for pub in papers %}{% if pub.venue_type == "preprint" %}{{ content::paper(pub=pub) }}{% endif %}{% endfor %}
+    </section>
 
-        <footer class="publication-footer">
-            {% if pub.url %}<a href="{{ pub.url }}" class="publication-link" target="_blank" rel="noopener noreferrer">View Manuscript →</a>{% endif %}
-            {% if pub.pdf_url %}<a href="{{ pub.pdf_url }}" class="publication-link" target="_blank" rel="noopener noreferrer">PDF</a>{% endif %}
-            {% if pub.code_url %}<a href="{{ pub.code_url }}" class="publication-link" target="_blank" rel="noopener noreferrer">{{ icons::icon(name="github") }} Code</a>{% endif %}
-        </footer>
-    </article>
-    {% endfor %}
-</section>
-
-{% if patents.patent %}
-<section class="publications-list" aria-labelledby="patents">
-    <h2 class="list-group-title" id="patents">Patents</h2>
-    {% for pat in patents.patent | sort(attribute="pub_year") | reverse %}
-    <article class="publication-item">
-        <header class="publication-header">
-            <h3 class="publication-title">{{ pat.title }}</h3>
-            <div class="publication-meta">
-                <span class="publication-year">{{ pat.pub_year }}</span>
-            </div>
-            {{ content::authors(list=pat.author) }}
-        </header>
-
-        {% if pat.abstract %}{{ content::abstract(text=pat.abstract) }}{% endif %}
-
-        <footer class="publication-footer">
-            {% if pat.url %}<a href="{{ pat.url }}" class="publication-link" target="_blank" rel="noopener noreferrer">View Patent →</a>{% endif %}
-        </footer>
-    </article>
-    {% endfor %}
-</section>
-{% endif %}
+    {% if patents.patent %}
+    <section class="tab-panel publications-list" id="patents" role="tabpanel" aria-labelledby="tab-patents">
+        <h2 class="list-group-title tab-panel-title">Patents</h2>
+        {% for pat in patents.patent | sort(attribute="pub_year") | reverse %}
+        {{ content::item_card(
+            title=pat.title,
+            year=pat.pub_year,
+            venue=pat.venue | default(value="United States Patent and Trademark Office (USPTO)"),
+            authors=pat.author,
+            abstract=pat.abstract | default(value=""),
+            url=pat.url | default(value=""),
+            link_label="View Patent →"
+        ) }}
+        {% endfor %}
+    </section>
+    {% endif %}
+</div>
 {% endblock section_body %}

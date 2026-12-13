@@ -7,3 +7,17 @@ year = "2021"
 issuer = "SWIFT"
 issuer_url = "https://www.swift.com/news-events/news/swift-hackathon-2021-results-are"
 description = "Synthetic Dataset Generation using Federated Learning and GAN"
+
+[[awards]]
+title = "Exceptional Performance Award"
+year = "2023"
+issuer = "Rakuten"
+issuer_url = ""
+description = "Semantic Search Engineering"
+
+[[awards]]
+title = "Impact Award"
+year = "2024"
+issuer = "Visa"
+issuer_url = ""
+description = "Payments System and Cloud"

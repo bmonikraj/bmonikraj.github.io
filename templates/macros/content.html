@@ -16,3 +16,49 @@
     </details>
 </div>
 {%- endmacro abstract -%}
+
+{#- One publication or patent card: title, then year · venue · track (type),
+    authors, abstract, links. `track` is empty for journals, preprints and patents. -#}
+{%- macro item_card(title, year, venue, authors, track="", abstract="", url="", link_label="View Manuscript →", volume="", pages="", pdf_url="", code_url="") -%}
+<article class="publication-item">
+    <header class="publication-header">
+        <h3 class="publication-title">{{ title }}</h3>
+
+        <div class="publication-meta">
+            <span class="publication-year">{{ year }}</span>
+            <span class="publication-venue">{{ venue }}{% if volume %}, vol. {{ volume }}{% endif %}{% if pages %}, pp. {{ pages }}{% endif %}</span>
+        </div>
+        {% if track %}<div class="publication-track">{{ track }}</div>{% endif %}
+
+        {{ self::authors(list=authors) }}
+    </header>
+
+    {% if abstract %}{{ self::abstract(text=abstract) }}{% endif %}
+
+    <footer class="publication-footer">
+        {%- if url %}<a href="{{ url }}" class="publication-link" target="_blank" rel="noopener noreferrer">{{ link_label }}</a>{% endif -%}
+        {%- if pdf_url %}<a href="{{ pdf_url }}" class="publication-link" target="_blank" rel="noopener noreferrer">PDF</a>{% endif -%}
+        {%- if code_url %}<a href="{{ code_url }}" class="publication-link" target="_blank" rel="noopener noreferrer">Code</a>{% endif -%}
+    </footer>
+</article>
+{%- endmacro item_card -%}
+
+{#- A paper record from data/publications.toml rendered as a card. -#}
+{%- macro paper(pub) -%}
+{#- A conference paper without a workshop/track name is a main-track paper -#}
+{%- set track = pub.track | default(value="") -%}
+{%- if not track and pub.venue_type == "conference" -%}{%- set track = "Main/Research Track" -%}{%- endif -%}
+{{ self::item_card(
+    title=pub.title,
+    year=pub.date | split(pat="-") | first,
+    venue=pub.venue,
+    authors=pub.author,
+    track=track,
+    abstract=pub.abstract | default(value=""),
+    url=pub.url | default(value=""),
+    volume=pub.volume | default(value=""),
+    pages=pub.pages | default(value=""),
+    pdf_url=pub.pdf_url | default(value=""),
+    code_url=pub.code_url | default(value="")
+) }}
+{%- endmacro paper -%}

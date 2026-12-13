@@ -1,0 +1,40 @@
+// Skills and Experience page (templates/skills.html): one card per group of tags.
+
+.page-skills {
+  .skill-group {
+    padding: 1.5rem 1.75rem;
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    @media (max-width: 480px) {
+      padding: 1.2rem;
+    }
+  }
+
+  .skill-group-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 1rem;
+  }
+
+  .skill-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    li {
+      padding: 0.3rem 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--text-color);
+      background-color: color-mix(in srgb, var(--border-color) 35%, var(--card-background));
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-pill);
+    }
+  }
+}

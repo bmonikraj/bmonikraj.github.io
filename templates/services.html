@@ -6,52 +6,59 @@
 {% set teachings = load_data(path="data/teaching.toml") %}
 {% set reviewing = load_data(path="data/reviewing.toml") %}
 
-<div class="duty-group">
-    <h2 class="duty-group-title">Reviewers / PC Members</h2>
-    <div class="reviewing-list">
-        {% for duty in reviewing.reviewing | sort(attribute="year") | reverse %}
-        <article class="reviewing-card">
-            <div class="reviewing-title-row">
-                <h3 class="reviewing-role">
-                    {% if duty.url %}<a href="{{ duty.url }}" target="_blank" rel="noopener noreferrer">{{ duty.role }}</a>{% else %}{{ duty.role }}{% endif %}
-                </h3>
-                <span class="term-tag">{{ duty.year }}</span>
-            </div>
-            <div class="reviewing-venue">
-                {% if duty.url %}<a href="{{ duty.url }}" target="_blank" rel="noopener noreferrer">{{ duty.venue }}</a>{% else %}{{ duty.venue }}{% endif %}
-            </div>
-        </article>
-        {% endfor %}
+<div class="tabs" data-tabs>
+    <div class="tab-list" role="tablist" aria-label="Service type">
+        <button type="button" role="tab" id="tab-reviewing" aria-controls="reviewing" aria-selected="true">Reviewers / PC Members<span class="tab-count">{{ reviewing.reviewing | length }}</span></button>
+        <button type="button" role="tab" id="tab-teaching" aria-controls="teaching" aria-selected="false" tabindex="-1">Teaching<span class="tab-count">{{ teachings.teaching | length }}</span></button>
     </div>
-</div>
 
-<div class="duty-group">
-    <h2 class="duty-group-title">Teaching</h2>
-    <div class="teaching-list">
-        {% for course in teachings.teaching | reverse %}
-        <article class="teaching-card">
-            <header class="teaching-header">
-                <div class="teaching-title-row">
-                    <h3 class="course-name">
-                        {% if course.link and course.link != "#" %}<a href="{{ course.link }}" target="_blank" rel="noopener noreferrer">{{ course.name }}</a>{% else %}{{ course.name }}{% endif %}
+    <section class="tab-panel duty-group" id="reviewing" role="tabpanel" aria-labelledby="tab-reviewing">
+        <h2 class="duty-group-title tab-panel-title">Reviewers / PC Members</h2>
+        <div class="reviewing-list">
+            {% for duty in reviewing.reviewing | sort(attribute="year") | reverse %}
+            <article class="reviewing-card">
+                <div class="reviewing-title-row">
+                    <h3 class="reviewing-role">
+                        {% if duty.url %}<a href="{{ duty.url }}" target="_blank" rel="noopener noreferrer">{{ duty.role }}</a>{% else %}{{ duty.role }}{% endif %}
                     </h3>
-                    <span class="term-tag">{{ course.term }}</span>
+                    <span class="term-tag">{{ duty.year }}</span>
                 </div>
-
-                <div class="teaching-meta">
-                    <span class="role-text"><strong>{{ course.role }}</strong></span>
-                    <span class="separator">•</span>
-                    <span class="institution-text">{{ course.institution }}</span>
+                <div class="reviewing-venue">
+                    {% if duty.url %}<a href="{{ duty.url }}" target="_blank" rel="noopener noreferrer">{{ duty.venue }}</a>{% else %}{{ duty.venue }}{% endif %}
                 </div>
-            </header>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
 
-            {% if course.details %}
-            <ul class="teaching-details">
-                {% for detail in course.details %}<li>{{ detail }}</li>{% endfor %}
-            </ul>
-            {% endif %}
-        </article>
-        {% endfor %}
-    </div>
+    <section class="tab-panel duty-group" id="teaching" role="tabpanel" aria-labelledby="tab-teaching">
+        <h2 class="duty-group-title tab-panel-title">Teaching</h2>
+        <div class="teaching-list">
+            {% for course in teachings.teaching | reverse %}
+            <article class="teaching-card">
+                <header class="teaching-header">
+                    <div class="teaching-title-row">
+                        <h3 class="course-name">
+                            {% if course.link and course.link != "#" %}<a href="{{ course.link }}" target="_blank" rel="noopener noreferrer">{{ course.name }}</a>{% else %}{{ course.name }}{% endif %}
+                        </h3>
+                        <span class="term-tag">{{ course.term }}</span>
+                    </div>
+
+                    <div class="teaching-meta">
+                        <span class="role-text"><strong>{{ course.role }}</strong></span>
+                        <span class="separator">•</span>
+                        <span class="institution-text">{{ course.institution }}</span>
+                    </div>
+                </header>
+
+                {% if course.details %}
+                <ul class="teaching-details">
+                    {% for detail in course.details %}<li>{{ detail }}</li>{% endfor %}
+                </ul>
+                {% endif %}
+            </article>
+            {% endfor %}
+        </div>
+    </section>
 </div>
 {% endblock section_body %}

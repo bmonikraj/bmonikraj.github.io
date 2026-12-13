@@ -72,7 +72,12 @@
                         <li class="selected-pub">
                             <a class="selected-pub-title" href="{{ pub.url }}" target="_blank" rel="noopener noreferrer">{{ pub.title }}</a>
                             {{ content::authors(list=pub.author) }}
-                            <div class="selected-pub-venue"><span class="publication-year">{{ pub.date | split(pat="-") | first }}</span> {{ pub.venue }}</div>
+                            {% set track = pub.track | default(value="") %}{% if not track and pub.venue_type == "conference" %}{% set track = "Main/Research Track" %}{% endif %}
+                            <div class="publication-meta">
+                                <span class="publication-year">{{ pub.date | split(pat="-") | first }}</span>
+                                <span class="publication-venue">{{ pub.venue }}</span>
+                            </div>
+                            {% if track %}<div class="publication-track">{{ track }}</div>{% endif %}
                         </li>
                         {% endfor %}
                     </ol>

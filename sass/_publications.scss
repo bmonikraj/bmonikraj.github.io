@@ -1,16 +1,10 @@
-// Publications and Patents pages (templates/publications.html, templates/patents.html).
-// Both render `.publication-item` cards; the shared look lives in the first block,
-// page-specific differences below it.
+// Publications page (templates/publications.html): papers and patents, each a
+// `.publication-item` card from the item_card macro in templates/macros/content.html.
 
-.page-publications,
-.page-patents {
+.page-publications {
   .publications-list {
     max-width: var(--content-width);
     margin: 0 auto;
-
-    & + .publications-list {
-      margin-top: 3.5rem;
-    }
   }
 
   .publication-item {
@@ -96,79 +90,7 @@
 }
 
 .page-publications {
-  .publication-meta {
-    margin-bottom: 0.75rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .publication-year {
-    font-weight: 700;
-    color: var(--secondary-color);
-    font-size: 0.85rem;
-  }
-
-  .publication-venue {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-weight: 600;
-    font-size: 0.82rem;
-    line-height: 1.3;
-    padding: 0.3rem 0.75rem;
-    border-radius: var(--radius-pill);
-
-    .icon { font-size: 0.78rem; }
-
-    // Peer-reviewed journals/conferences carry the solid accent fill — the
-    // strongest signal on the card — so vetted venues stand out at a glance.
-    &.is-journal,
-    &.is-conference {
-      background-color: var(--accent-fill);
-      color: white;
-    }
-
-    // Workshop papers: tinted, between the solid fill and the preprint outline.
-    &.is-workshop {
-      background-color: color-mix(in srgb, var(--accent-color) 12%, transparent);
-      border: 1px solid color-mix(in srgb, var(--accent-color) 45%, transparent);
-      color: var(--primary-color);
-    }
-
-    // Preprints: muted outline, marking them as not-yet-peer-reviewed.
-    &.is-preprint {
-      background-color: transparent;
-      border: 1px solid var(--border-color);
-      color: var(--secondary-color);
-    }
-  }
-
-  .publication-volume {
-    color: var(--secondary-color);
-    font-size: 0.82rem;
-  }
-
-  @media (max-width: 480px) {
-    .publication-meta {
-      gap: 0.4rem;
-    }
-
-    .publication-venue {
-      font-size: 0.76rem;
-      padding: 0.25rem 0.6rem;
-    }
-  }
-}
-
-.page-patents {
-  .publication-meta {
-    margin-bottom: 0.5rem;
-  }
-
-  .publication-year {
-    font-weight: 600;
-    color: var(--text-color);
+  .publication-meta + .publication-track {
+    margin-top: -0.1rem;
   }
 }
