@@ -1,30 +1,34 @@
 # data/experience.toml
 # One [[experience]] per role. Dates are "YYYY-MM"; an end_date in the future
 # (or none) is shown as "Present".
+# focus is an optional bold line shown above the description.
 
 [[experience]]
-title = "Researcher"
+title = "Research Associate"
 company = "Volvo"
+focus = "Research in Artificial Intelligence"
 location = "Gothenburg, Sweden"
 start_date = "2026-03"
 end_date = "2029-11"
-description = "Research in Artificial Intelligence"
+description = "Agentic AI, model merging and federated learning"
 company_url = "https://www.volvo.com/en/"
 company_favicon = "https://assets.volvo.com/is/image/VolvoInformationTechnologyAB/Volvo-Spread-Word-Mark-Black-7?qlt=82&wid=2560&ts=1751547043001&dpr=off&fit=constrain&fmt=png-alpha"
 
 [[experience]]
 title = "Doctoral Student in Machine Learning"
 company = "Halmstad University"
+focus = "Research in Artificial Intelligence"
 location = "Halmstad, Sweden"
 start_date = "2025-12"
 end_date = "2029-11"
-description = "Research in Artificial Intelligence"
+description = "Multi-agent systems and distributed intelligence"
 company_url = "https://www.hh.se/english.html"
 company_favicon = "https://www.hh.se/images/18.5a3f038a1683708262e1f81f/1550842088798/halmstad_normal.svg"
 
 [[experience]]
 title = "Principal Machine Learning Engineer"
 company = "Capital One"
+focus = "Agentic AI, resource optimization and concurrent systems"
 location = "Bengaluru, India"
 start_date = "2025-07"
 end_date = "2025-11"
@@ -35,6 +39,7 @@ company_favicon = "https://www.capitalone.com/favicon.ico"
 [[experience]]
 title = "Principal Research Engineer"
 company = "UptimeAI"
+focus = "Multi-agent systems and collaborative process optimization"
 location = "Bengaluru, India"
 start_date = "2025-01"
 end_date = "2025-07"
@@ -45,6 +50,7 @@ company_favicon = "https://www.uptimeai.com/wp-content/themes/uptimeai/assets/im
 [[experience]]
 title = "Staff Software Engineer"
 company = "Visa, Inc"
+focus = "Privacy-preserving ML and financial intelligence"
 location = "Bengaluru, India"
 start_date = "2023-12"
 end_date = "2024-12"
@@ -54,8 +60,9 @@ company_favicon = "https://www.visa.com/api/image-proxy?path=%2Fcontent%2Fdam%2F
 
 
 [[experience]]
-title = "Senior Machine Learning Engineer II"
+title = "Senior Software Engineer, Machine Learning"
 company = "Rakuten"
+focus = "Distributed retrieval and high-performance ML systems"
 location = "Bengaluru, India"
 start_date = "2022-07"
 end_date = "2023-12"
@@ -64,8 +71,9 @@ company_url = "https://global.rakuten.com/corp/"
 company_favicon = "https://global.rakuten.com/corp/assets/img/common/logo.svg"
 
 [[experience]]
-title = "Software Engineer III"
+title = "Senior Associate"
 company = "J.P. Morgan Chase & Co."
+focus = "Decentralized learning and financial network analytics"
 location = "Bengaluru, India"
 start_date = "2019-02"
 end_date = "2022-07"
@@ -76,9 +84,9 @@ company_favicon = "https://www.jpmorganchase.com/content/dam/jpmorganchase/image
 [[experience]]
 title = "Associate Software Engineer"
 company = "Veritas (now part of Cohesity)"
+focus = "Distributed systems and predictive modeling"
 location = "Pune, India"
 start_date = "2018-07"
 end_date = "2019-02"
 description = "Software Development in Distributed Cluster for Storage"
 company_url = "https://www.cohesity.com/"
-company_favicon = "https://www.cohesity.com/content/dam/cohesity/live/favicons/Favicon-32.svg"

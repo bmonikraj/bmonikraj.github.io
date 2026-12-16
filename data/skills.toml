@@ -6,6 +6,7 @@ name = "Areas"
 items = [
     "Multi Agent Systems",
     "Generative AI",
+    "Post-Training of Generative AI Models",
     "Machine learning",
     "Deep learning",
     "Privacy Preserving ML",

@@ -1,96 +1,145 @@
-// Publications page (templates/publications.html): papers and patents, each a
-// `.publication-item` card from the item_card macro in templates/macros/content.html.
+// Publication entries, from the `publication` macro in templates/macros/content.html.
+// The home page (Selected Publications) and the Publications page share this design.
 
-.page-publications {
-  .publications-list {
-    max-width: var(--content-width);
-    margin: 0 auto;
-  }
+.page-publications .publications-list {
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
 
-  .publication-item {
-    margin-bottom: 2rem;
-    padding: 1.5rem;
-  }
+.pub-card {
+  padding: 1.5rem 1.75rem;
+}
 
-  .publication-title {
-    margin: 0 0 0.5rem 0;
-    font-size: 1.2rem;
-    font-weight: 600;
-    line-height: 1.4;
-  }
+// Groups within a tab (granted patents / published applications)
+.pub-group-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
 
-  .publication-meta {
-    font-size: 0.9rem;
-    color: var(--text-color);
-  }
-
-  .publication-authors {
-    margin-bottom: 1rem;
-    font-size: 0.9rem;
-    color: var(--text-color);
-  }
-
-  .author {
-    font-weight: 500;
-  }
-
-  .publication-abstract details {
-    margin-top: 1rem;
-  }
-
-  .publication-abstract summary {
-    cursor: pointer;
-    font-weight: 500;
-    color: var(--text-color);
-    padding: 0.5rem 0;
-    transition: color 0.2s ease;
-
-    &:hover {
-      color: var(--primary-color);
-    }
-  }
-
-  .publication-abstract p {
-    margin: 0.5rem 0 0 0;
-    padding: 0.5rem 0;
-    line-height: 1.6;
-    color: var(--text-color);
-    border-top: 1px solid var(--border-color);
-  }
-
-  .publication-footer {
-    margin-top: 1rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-
-    &:empty {
-      display: none;
-    }
-  }
-
-  @media (max-width: 768px) {
-    .publication-item {
-      padding: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .publication-title {
-      font-size: 1.1rem;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .publication-title {
-      font-size: 1.02rem;
-      display: flex;
-      gap: 0.5rem;
-    }
+  .pub-card + & {
+    margin-top: 2rem;
   }
 }
 
-.page-publications {
-  .publication-meta + .publication-track {
-    margin-top: -0.1rem;
+.pub-list {
+  list-style: none;
+}
+
+.pub-entry {
+  padding: 0.85rem 0;
+
+  &:first-child {
+    padding-top: 0.25rem;
+  }
+
+  &:not(:last-child) {
+    border-bottom: 1px solid var(--border-color);
+  }
+}
+
+.pub-title {
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: var(--primary-color);
+}
+
+a.pub-title:hover {
+  color: var(--accent-color);
+  text-decoration: underline;
+}
+
+.publication-authors {
+  margin: 0.2rem 0;
+  font-size: 0.86rem;
+  color: var(--secondary-color);
+
+  strong {
+    font-weight: 600;
+    color: var(--text-color);
+  }
+}
+
+// [year] in a bold square, the venue as a tag, the track in italics, links at the end
+.publication-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.35rem 0 0.25rem;
+}
+
+.publication-year {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-color);
+  border: 1px solid var(--secondary-color);
+  border-radius: 3px;
+}
+
+.publication-venue {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--primary-color);
+  background-color: color-mix(in srgb, var(--accent-color) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-color) 35%, transparent);
+  border-radius: var(--radius-pill);
+}
+
+.publication-track {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--secondary-color);
+}
+
+.publication-authors sup {
+  line-height: 0;
+}
+
+.pub-equal {
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.pub-links {
+  display: inline-flex;
+  gap: 0.75rem;
+  margin-left: auto;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+// Publications page only: full venue citation and abstract
+.pub-citation {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--secondary-color);
+}
+
+.publication-abstract {
+  margin-top: 0.35rem;
+  font-size: 0.88rem;
+
+  summary {
+    display: list-item;
+    width: fit-content;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--secondary-color);
+
+    &:hover {
+      color: var(--accent-color);
+    }
+  }
+
+  p {
+    margin: 0.4rem 0 0.25rem;
+    line-height: 1.6;
   }
 }

@@ -32,9 +32,10 @@
                 </div>
             </header>
 
-            {% if exp.description %}
+            {% if exp.focus or exp.description %}
             <div class="experience-description">
-                <p>{{ exp.description }}</p>
+                {% if exp.focus %}<p class="experience-focus">{{ exp.focus }}</p>{% endif %}
+                {% if exp.description %}<p>{{ exp.description }}</p>{% endif %}
             </div>
             {% endif %}
         </div>

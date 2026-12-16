@@ -1,10 +1,18 @@
-# Research interests shown on the home page; keep to a few focused themes.
+# Shown on the home page: `interests` under "Research Interests", `expertise` under "Technical Expertise".
 interests = [
-  "Multi Agent Systems and Cooperation",
-  "Generative AI and Deep learning",
-  "Optimization and Learning Theory",
-  "Distributed Algorithms and Computing",
-  "Algorithmic Game Theory, Geometry, Algorithms",
-  "Software Engineering and Development",
-  "System Design and Architecture"
+  "Multi-Agent Systems and Cooperation",
+  "Distributed Learning and Optimization",
+  "Algorithmic Game Theory",
+  "Learning Theory",
+  "Algorithms and Distributed Computing",
+  "Generative AI and Foundation Models",
+]
+
+expertise = [
+  "Agentic AI",
+  "Distributed Systems",
+  "Machine Learning Systems",
+  "Information Retrieval and Search",
+  "Software Engineering",
+  "System Architecture",
 ]

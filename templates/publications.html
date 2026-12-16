@@ -19,28 +19,35 @@
 
     <section class="tab-panel publications-list" id="peer-reviewed" role="tabpanel" aria-labelledby="tab-peer-reviewed">
         <h2 class="list-group-title tab-panel-title">Papers (peer reviewed)</h2>
-        {% for pub in papers %}{% if pub.venue_type != "preprint" %}{{ content::paper(pub=pub) }}{% endif %}{% endfor %}
+        <ol class="pub-list pub-card">
+            {% for pub in papers %}{% if pub.venue_type != "preprint" %}{{ content::publication(pub=pub, detailed=true) }}{% endif %}{% endfor %}
+        </ol>
     </section>
 
     <section class="tab-panel publications-list" id="preprints" role="tabpanel" aria-labelledby="tab-preprints">
         <h2 class="list-group-title tab-panel-title">Papers (pre-print)</h2>
-        {% for pub in papers %}{% if pub.venue_type == "preprint" %}{{ content::paper(pub=pub) }}{% endif %}{% endfor %}
+        <ol class="pub-list pub-card">
+            {% for pub in papers %}{% if pub.venue_type == "preprint" %}{{ content::publication(pub=pub, detailed=true) }}{% endif %}{% endfor %}
+        </ol>
     </section>
 
     {% if patents.patent %}
     <section class="tab-panel publications-list" id="patents" role="tabpanel" aria-labelledby="tab-patents">
-        <h2 class="list-group-title tab-panel-title">Patents</h2>
-        {% for pat in patents.patent | sort(attribute="pub_year") | reverse %}
-        {{ content::item_card(
-            title=pat.title,
-            year=pat.pub_year,
-            venue=pat.venue | default(value="United States Patent and Trademark Office (USPTO)"),
-            authors=pat.author,
-            abstract=pat.abstract | default(value=""),
-            url=pat.url | default(value=""),
-            link_label="View Patent →"
-        ) }}
-        {% endfor %}
+        <h2 class="list-group-title tab-panel-title">Patents and Patent Applications</h2>
+        {% set granted = patents.patent | filter(attribute="status", value="granted") %}
+        {% if granted %}
+        <h3 class="pub-group-title">Granted patents</h3>
+        <ol class="pub-list pub-card">
+            {% for pat in granted %}{{ content::publication(pub=pat, detailed=true, link_label="Patent") }}{% endfor %}
+        </ol>
+        {% endif %}
+        {% set published = patents.patent | filter(attribute="status", value="published") %}
+        {% if published %}
+        <h3 class="pub-group-title">Published applications</h3>
+        <ol class="pub-list pub-card">
+            {% for pat in published %}{{ content::publication(pub=pat, detailed=true, link_label="Application") }}{% endfor %}
+        </ol>
+        {% endif %}
     </section>
     {% endif %}
 </div>

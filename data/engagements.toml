@@ -8,7 +8,7 @@ url = "https://www.niser.ac.in/~smishra/event/cskathabarta/archive/2022.html"
 
 [[engagement]]
 type = "Summer School"
-title = "ELLIS Warsaw Summer School in Machine Learning Reliability and Safety (MLSS R&S 2026)"
+title = "Machine Learning Summer School on Reliability and Safety (MLSS R&S 2026), ELLIS Unit Warsaw"
 year = 2026
 venue = "Jagiellonian University"
 location = "Kraków, Poland"
@@ -24,7 +24,7 @@ url = "https://www.logml.ai/"
 
 [[engagement]]
 type = "Talk"
-title = "Length Generalization in Looped Transformers"
+title = "Structure Predicts Supervision: Minimizing the Length-Generalization Gap in Looped Transformers"
 year = 2026
 venue = "D3A 4.0, MLT Workshop"
 location = "Nyborg, Denmark"

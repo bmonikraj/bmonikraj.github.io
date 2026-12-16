@@ -3,16 +3,6 @@
 # templates/macros/icons.html (envelope, linkedin, google-scholar, github, orcid, x-twitter).
 
 [[social]]
-name = "Email"
-url = "mailto:monik.raj.behera@hh.se"
-icon = "envelope"
-
-[[social]]
-name = "LinkedIn"
-url = "https://in.linkedin.com/in/bmonikraj"
-icon = "linkedin"
-
-[[social]]
 name = "Google Scholar"
 url = "https://scholar.google.com/citations?hl=en&user=Lrz4h9AAAAAJ&view_op=list_works&sortby=pubdate"
 icon = "google-scholar"
@@ -21,6 +11,16 @@ icon = "google-scholar"
 name = "GitHub"
 url = "https://github.com/bmonikraj"
 icon = "github"
+
+[[social]]
+name = "LinkedIn"
+url = "https://in.linkedin.com/in/bmonikraj"
+icon = "linkedin"
+
+[[social]]
+name = "Email"
+url = "mailto:monik.raj.behera@hh.se"
+icon = "envelope"
 
 [[social]]
 name = "ORCID"

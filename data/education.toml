@@ -1,5 +1,17 @@
+# data/education.toml
+# One [[education]] per degree, newest first. lab, lab_url, honors and research are optional.
+
 [[education]]
-degree = "Masters in Artificial Intelligence"
+degree = "PhD in Machine Learning"
+year = "2025–Present"
+institution = "Halmstad University, Sweden"
+institution_url = "https://www.hh.se/english.html"
+lab = "Center for Applied Intelligent Systems Research (CAISR)"
+lab_url = "https://www.hh.se/english/research/our-research/research-at-the-school-of-information-technology/center-for-applied-intelligent-systems-research-caisr.html"
+research = "Multi-Agent Systems and Distributed Intelligence"
+
+[[education]]
+degree = "MTech in Artificial Intelligence"
 year = "2023"
 institution = "Indian Institute of Technology (IIT), Jodhpur"
 institution_url = "https://www.iitj.ac.in/"
@@ -8,7 +20,7 @@ lab = "UbiSys Lab"
 lab_url = "https://ubisysresearch.github.io/"
 
 [[education]]
-degree = "Bachelors in Computer Science and Engineering"
+degree = "BTech in Computer Science and Engineering"
 year = "2018"
 institution = "National Institute of Technology (NIT), Rourkela"
 institution_url = "https://www.nitrkl.ac.in/"

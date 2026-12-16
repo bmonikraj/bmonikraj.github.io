@@ -1,10 +1,44 @@
 # data/patents.toml
-# One [[patent]] per patent. Fields: title, pub_year, venue (the patent office),
-# author (wrap your own name in *asterisks* to bold it), abstract, url.
+# One [[patent]] per patent or application, shown in file order. Fields:
+#   title           short display title; official_title is the full title on the patent record
+#   number, url     publication number and its Google Patents page
+#   status          "granted" | "published" (application); decides which heading it is listed under
+#   status_label    the status as shown on the page, e.g. "Published application, pending"
+#   pub_year        year of grant, or of publication for an application
+#   venue, venue_short  the patent office
+#   author          wrap your own name in *asterisks* to bold it
+#   abstract        optional
 
 [[patent]]
 venue = "United States Patent and Trademark Office (USPTO)"
-title = "Systems and methods for federated learning using distributed messaging with entitlements for anonymous computation and secure delivery of model"
+venue_short = "USPTO"
+title = "Privacy-Preserving Network Analytics and Anomaly Detection"
+official_title = "Systems and methods for privacy preserving, network analytics, and anomaly detection on decentralized, private, permissioned distributed ledger networks"
+number = "US12769869B2"
+status_label = "US patent granted"
+status = "granted"
+pub_year = 2026
+author = [
+    "Sudhir Upadhyay",
+    "*Monik Raj Behera*",
+    "Suresh Shetty",
+    "Tulasi Movva",
+    "Palka Patel",
+    "Vinay Somashekar",
+    "Thomas Eapen",
+    "Chang Yang Jiao",
+]
+abstract = "A method for privacy preserving machine learning model sharing may include a computer program for a first institution of a plurality of institutions in a distributed ledger network: receiving transaction data for a transaction; training a local machine learning model using the transaction data; submitting parameters for the local machine learning model to the distributed ledger network as a private transaction with a trusted entity, wherein the trusted entity receives parameters for a plurality of local machine learning models from the distributed ledger network for the plurality of institutions in the distributed ledger network and aggregates the parameters into an aggregated machine learning model and submits the aggregated parameters to the distributed ledger network as one or more transactions; receiving, from the distributed ledger network, the aggregated parameters for the aggregated machine learning model; and updating the local machine learning model with the aggregated parameters."
+url = "https://patents.google.com/patent/US12769869B2/en"
+
+[[patent]]
+venue = "United States Patent and Trademark Office (USPTO)"
+venue_short = "USPTO"
+title = "Federated Learning Using Distributed Messaging"
+official_title = "Systems and methods for federated learning using distributed messaging with entitlements for anonymous computation and secure delivery of model"
+number = "US12333400B2"
+status_label = "US patent granted"
+status = "granted"
 pub_year = 2025
 author = [
     "*Monik Raj Behera*",
@@ -16,9 +50,14 @@ abstract = "A method may include an aggregator node in a distributed computer ne
 url = "https://patents.google.com/patent/US12333400B2/en"
 
 [[patent]]
-venue = "United States Patent and Trademark Office (USPTO)"
-title = "Systems and methods for federated learning using peer-to-peer networks"
-pub_year = 2022
+venue = "European Patent Office (EPO)"
+venue_short = "EPO"
+title = "Federated Learning Using Peer-to-Peer Networks"
+official_title = "Systems and methods for federated learning using peer-to-peer networks"
+number = "EP4285296B1"
+status_label = "European patent granted"
+status = "granted"
+pub_year = 2025
 author = [
     "*Monik Raj Behera*",
     "Sudhir Upadhyay",
@@ -26,11 +65,16 @@ author = [
     "Suresh Shetty",
 ]
 abstract = "Systems and methods for federated learning using peer-to-peer networks are disclosed. A method may include: electing a participant node as a collaborator node using a consensus algorithm; the collaborator node generating and broadcasting a public/private key pair; the participant nodes generating public/private key pairs for each communication with the collaborator node, encrypting and broadcasting a message comprising a parameter for a local machine learning model for the participant node and its public key with the collaborator node's public key, the collaborator node decrypting the encrypted messages, updating an aggregated machine learning model with the decrypted parameters, encrypting and broadcasting update messages each comprising an update with each participant node's public key; the participant nodes decrypting one of the messages with their private keys, and the participant nodes updating their local machine learning models with the update."
-url = "https://patents.google.com/patent/US20220245528A1/en"
+url = "https://patents.google.com/patent/EP4285296B1/en"
 
 [[patent]]
 venue = "United States Patent and Trademark Office (USPTO)"
-title = "Systems and methods for reward-driven federated learning"
+venue_short = "USPTO"
+title = "Reward-Driven Federated Learning"
+official_title = "Systems and methods for reward-driven federated learning"
+number = "US20220391779A1"
+status_label = "Published application, pending"
+status = "published"
 pub_year = 2022
 author = [
     "Sudhir Upadhyay",
@@ -41,7 +85,12 @@ url = "https://patents.google.com/patent/US20220391779A1/en"
 
 [[patent]]
 venue = "United States Patent and Trademark Office (USPTO)"
-title = "SYSTEMS AND METHODS FOR GENERATING SYNTHETIC DATA USING FEDERATED, COLLABORATIVE, PRIVACY PRESERVING MODELS"
+venue_short = "USPTO"
+title = "Federated Learning for Privacy-Preserving Synthetic Data"
+official_title = "Systems and methods for generating synthetic data using federated, collaborative, privacy preserving models"
+number = "US20230090398A1"
+status_label = "Published application"
+status = "published"
 pub_year = 2023
 author = [
     "Sudhir Upadhyay",
@@ -57,20 +106,3 @@ author = [
 ]
 abstract = "Systems and methods for generating synthetic data using federated, collaborative, privacy preserving learning models are disclosed. In one embodiment, a method for generating synthetic data from real data for use in a federated learning network may include: (1) conducting, by a backend for a first institution of a plurality of institutions in a federated learning network, a transaction comprising transaction data; (2) generating, by the backend for the first institution, local synthetic data for the transaction data using a local synthetic data generating model; (3) sharing, by the backend for the first institution, the local synthetic data with a plurality of backends for other institutions; (4) receiving, by the backend for the first institution, global synthetic data from the plurality of backends for the other institutions; and (5) training, by the backend for the first institution, a local machine learning model with the global synthetic data."
 url = "https://patents.google.com/patent/US20230090398A1/en"
-
-[[patent]]
-venue = "United States Patent and Trademark Office (USPTO)"
-title = "Systems and methods for privacy preserving, network analytics, and anomaly detection on decentralized, private, permissioned distributed ledger networks"
-pub_year = 2023
-author = [
-    "Sudhir Upadhyay",
-    "*Monik Raj Behera*",
-    "Suresh Shetty",
-    "Tulasi Movva",
-    "Palka Patel",
-    "Vinay Somashekar",
-    "Thomas Eapen",
-    "Chang Yang Jiao",
-]
-abstract = "A method for privacy preserving machine learning model sharing may include a computer program for a first institution of a plurality of institutions in a distributed ledger network: receiving transaction data for a transaction; training a local machine learning model using the transaction data; submitting parameters for the local machine learning model to the distributed ledger network as a private transaction with a trusted entity, wherein the trusted entity receives parameters for a plurality of local machine learning models from the distributed ledger network for the plurality of institutions in the distributed ledger network and aggregates the parameters into an aggregated machine learning model and submits the aggregated parameters to the distributed ledger network as one or more transactions; receiving, from the distributed ledger network, the aggregated parameters for the aggregated machine learning model; and updating the local machine learning model with the aggregated parameters."
-url = "https://patents.google.com/patent/US20230325528A1/en"

@@ -127,7 +127,6 @@ a {
 // -----------------------------------------------------------------------
 .news-date,
 .publication-year,
-.publication-volume,
 .experience-dates,
 .conference-date,
 .term-tag,
@@ -418,7 +417,8 @@ a {
     // Long-form text stays left-aligned even when the column is centered.
     .bio p,
     .selected-pubs,
-    .news-container {
+    .news-container,
+    .info-box {
       text-align: left;
     }
   }
@@ -535,11 +535,6 @@ a {
   margin-bottom: 1.75rem;
 }
 
-// Info sections (Interests, Education, Awards) below the bio/news cards
-.social-info-section {
-  margin-top: 2rem;
-}
-
 // Social links
 .social-links {
   display: flex;
@@ -572,10 +567,9 @@ a {
   }
 }
 
-// Info content (Interests & Education)
-.info-content {
-  min-width: 0;
-  flex: 1;
+// Home: spacing between the stacked blocks
+.home-block {
+  margin-bottom: 2rem;
 }
 
 .info-grid {
@@ -694,10 +688,6 @@ a {
       margin-top: 0.15rem;
     }
   }
-}
-
-.awards-box {
-  margin-top: 2.5rem;
 }
 
 .awards-list {
@@ -883,7 +873,7 @@ a {
 
 // Shared surface for every card (publications, experience, teaching, talks,
 // and the home-page blocks): a flat panel with a hairline border.
-.publication-item,
+.pub-card,
 .experience-content,
 .teaching-card,
 .reviewing-card,
@@ -901,7 +891,6 @@ a {
 }
 
 // Shared pill-style link/button treatment for "view more" style links
-.publication-link,
 .conference-link {
   display: inline-flex;
   align-items: center;
@@ -947,94 +936,11 @@ a {
   margin-bottom: 2rem;
 }
 
-.selected-pubs-list {
-  list-style: none;
-}
-
-.selected-pub {
-  padding: 0.85rem 0;
-
-  &:first-child {
-    padding-top: 0.25rem;
-  }
-
-  &:not(:last-child) {
-    border-bottom: 1px solid var(--border-color);
-  }
-
-  .publication-authors {
-    font-size: 0.86rem;
-    color: var(--secondary-color);
-    margin: 0.2rem 0;
-  }
-
-  .author {
-    font-weight: 400;
-  }
-
-  strong {
-    color: var(--text-color);
-    font-weight: 600;
-  }
-}
-
-.selected-pub-title {
+// Career page: one-line specialization above the role description
+.experience-focus {
+  margin-bottom: 0.35rem;
   font-weight: 600;
-  font-size: 0.98rem;
-  line-height: 1.4;
-  color: var(--primary-color);
-
-  &:hover {
-    color: var(--accent-color);
-    text-decoration: underline;
-  }
-}
-
-.selected-pub .publication-meta {
-  margin-top: 0.35rem;
-  margin-bottom: 0.25rem;
-}
-
-// Publication metadata, shared by the Publications page and the home page's
-// Selected Publications: [year] in a bold square, the venue as a tag, and the
-// track (main track / workshop name) in italics below.
-.publication-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.publication-year {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.15rem 0.45rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1.3;
   color: var(--text-color);
-  border: 1px solid var(--secondary-color);
-  border-radius: 3px;
-}
-
-.publication-venue {
-  display: inline-block;
-  padding: 0.2rem 0.65rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--primary-color);
-  background-color: color-mix(in srgb, var(--accent-color) 10%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent-color) 35%, transparent);
-  border-radius: var(--radius-pill);
-}
-
-.publication-track {
-  margin-bottom: 0.75rem;
-  font-size: 0.88rem;
-  font-style: italic;
-  color: var(--secondary-color);
 }
 
 // Section pages: group headings inside a list (e.g. Papers / Patents)

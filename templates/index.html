@@ -67,19 +67,8 @@
                         <h3>Selected Publications</h3>
                         <a href="{{ get_url(path="@/publications/_index.md") }}" class="block-heading-link">All publications →</a>
                     </div>
-                    <ol class="selected-pubs-list">
-                        {% for pub in selected %}
-                        <li class="selected-pub">
-                            <a class="selected-pub-title" href="{{ pub.url }}" target="_blank" rel="noopener noreferrer">{{ pub.title }}</a>
-                            {{ content::authors(list=pub.author) }}
-                            {% set track = pub.track | default(value="") %}{% if not track and pub.venue_type == "conference" %}{% set track = "Main/Research Track" %}{% endif %}
-                            <div class="publication-meta">
-                                <span class="publication-year">{{ pub.date | split(pat="-") | first }}</span>
-                                <span class="publication-venue">{{ pub.venue }}</span>
-                            </div>
-                            {% if track %}<div class="publication-track">{{ track }}</div>{% endif %}
-                        </li>
-                        {% endfor %}
+                    <ol class="pub-list">
+                        {% for pub in selected %}{{ content::publication(pub=pub) }}{% endfor %}
                     </ol>
                 </div>
                 {% endif %}
@@ -97,85 +86,83 @@
                     </ul>
                 </div>
                 {% endif %}
-                
-                <!-- Social links and Info sections horizontally aligned -->
-                <div class="social-info-section">
-                    
-                    <!-- Interests and Education to the right of social links -->
-                    <div class="info-content">
-                        <div class="info-grid">
 
-                            <!-- Interests -->
-                            {% if interests_data.interests %}
-                            <div class="info-box">
-                                <h3>Research Interests</h3>
-                                <ul class="interests-list">
-                                    {% for interest in interests_data.interests %}
-                                    <li>{{ interest }}</li>
-                                    {% endfor %}
-                                </ul>
-                            </div>
-                            {% endif %}
-                            
-                            <!-- Education -->
-                            {% if education_data.education %}
-                            <div class="info-box">
-                                <h3>Education</h3>
-                                <ul class="education-list">
-                                    {% for edu in education_data.education %}
-                                    <li class="education-item">
-                                        <div class="education-content">
-                                            <div class="degree">{{ edu.degree }}</div>
-                                            <div class="institution">{{ icons::icon(name="calendar") }} {{ edu.year }}</div>
-                                            <div class="institution-line">
-                                                <div class="institution">{{ icons::icon(name="building") }}<a href="{{ edu.institution_url }}" target="_blank" rel="noopener noreferrer"> {{ edu.institution }}</a></div>
-                                                {% if edu.lab %}
-                                                <div class="institution">{{ icons::icon(name="microscope") }}<a href="{{ edu.lab_url }}" target="_blank" rel="noopener noreferrer"> {{ edu.lab }}</a></div>
-                                                {% endif %}
-                                                {% if edu.honors %}
-                                                <div class="honors">{{ icons::icon(name="trophy") }}<em><small> {{ edu.honors }}</small></em></div>
-                                                {% endif %}
-                                            </div>
-                                            {% if edu.year_text %}
-                                            <div class="year-text">{{ edu.year_text }}</div>
-                                            {% endif %}
-                                        </div>
-                                    </li>
-                                    {% endfor %}
-                                </ul>
-                            </div>
-                            {% endif %}
-                        </div>
-
-                        <!-- Awards & Recognitions -->
-                        {% if awards_data.awards %}
-                        <div class="info-box awards-box">
-                            <h3>Notable Awards &amp; Recognitions</h3>
-                            <ul class="awards-list">
-                                {% for award in awards_data.awards | reverse %}
-                                <li class="award-item">
-                                    <div class="award-content">
-                                        <div class="award-title">{{ award.title }}</div>
-                                        <div class="institution">{{ icons::icon(name="calendar") }} {{ award.year }}</div>
-                                        <div class="institution">
-                                            {{ icons::icon(name="award") }}
-                                            {% if award.issuer_url %}
-                                            <a href="{{ award.issuer_url }}" target="_blank" rel="noopener noreferrer"> {{ award.issuer }}</a>
-                                            {% else %}
-                                            {{ award.issuer }}
-                                            {% endif %}
-                                        </div>
-                                        {% if award.description %}
-                                        <div class="award-description">{{ award.description }}</div>
-                                        {% endif %}
-                                    </div>
-                                </li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                        {% endif %}
+                <div class="info-grid home-block">
+                    <div class="info-box">
+                        <h3>Research Interests</h3>
+                        <ul class="interests-list">
+                            {% for interest in interests_data.interests %}
+                            <li>{{ interest }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="info-box">
+                        <h3>Technical Expertise</h3>
+                        <ul class="interests-list">
+                            {% for item in interests_data.expertise %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
                     </div>
                 </div>
+
+                {% if education_data.education %}
+                <div class="info-box home-block">
+                    <h3>Education</h3>
+                        <ul class="education-list">
+                            {% for edu in education_data.education %}
+                            <li class="education-item">
+                                <div class="education-content">
+                                    <div class="degree">{{ edu.degree }}</div>
+                                    <div class="institution">{{ icons::icon(name="calendar") }} {{ edu.year }}</div>
+                                    <div class="institution-line">
+                                        <div class="institution">{{ icons::icon(name="building") }}<a href="{{ edu.institution_url }}" target="_blank" rel="noopener noreferrer"> {{ edu.institution }}</a></div>
+                                        {% if edu.lab %}
+                                        <div class="institution">{{ icons::icon(name="microscope") }}<a href="{{ edu.lab_url }}" target="_blank" rel="noopener noreferrer"> {{ edu.lab }}</a></div>
+                                        {% endif %}
+                                        {% if edu.research %}
+                                        <div class="institution">{{ icons::icon(name="flask") }} Research: {{ edu.research }}</div>
+                                        {% endif %}
+                                        {% if edu.honors %}
+                                        <div class="honors">{{ icons::icon(name="trophy") }}<em><small> {{ edu.honors }}</small></em></div>
+                                        {% endif %}
+                                    </div>
+                                    {% if edu.year_text %}
+                                    <div class="year-text">{{ edu.year_text }}</div>
+                                    {% endif %}
+                                </div>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                </div>
+                {% endif %}
+
+                {% if awards_data.awards %}
+                <div class="info-box">
+                    <h3>Honors and Awards</h3>
+                        <ul class="awards-list">
+                            {% for award in awards_data.awards | reverse %}
+                            <li class="award-item">
+                                <div class="award-content">
+                                    <div class="award-title">{{ award.title }}</div>
+                                    <div class="institution">{{ icons::icon(name="calendar") }} {{ award.year }}</div>
+                                    <div class="institution">
+                                        {{ icons::icon(name="award") }}
+                                        {% if award.issuer_url %}
+                                        <a href="{{ award.issuer_url }}" target="_blank" rel="noopener noreferrer"> {{ award.issuer }}</a>
+                                        {% else %}
+                                        {{ award.issuer }}
+                                        {% endif %}
+                                    </div>
+                                    {% if award.description %}
+                                    <div class="award-description">{{ award.description }}</div>
+                                    {% endif %}
+                                </div>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                </div>
+                {% endif %}
             </div>
         </div>
     </div>

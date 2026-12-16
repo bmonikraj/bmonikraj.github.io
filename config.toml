@@ -1,7 +1,7 @@
 # The URL the site will be built for
 base_url = "https://bmonikraj.github.io"
 title = "Monik Raj Behera"
-description = "Doctoral student in machine learning at Halmstad University, researching multi agent systems, cooperative learning, distributed optimization and learning, and distributed intelligence and computing."
+description = "Doctoral student in Machine Learning at Halmstad University, researching multi-agent systems and distributed intelligence: cooperation, distributed learning and optimization, and algorithms for intelligent systems."
 
 
 # Whether to automatically compile all Sass files in the sass directory
@@ -32,9 +32,9 @@ cv_label = "CV (PDF)"
 
 # Bio/about section
 bio = """
-I am a doctoral student in machine learning at *[Halmstad University](https://www.hh.se/english.html)*, in the *[CAISR](https://www.hh.se/english/research/our-research/research-at-the-school-of-information-technology/center-for-applied-intelligent-systems-research-caisr.html)* group. My current research focuses on multi agent systems and distributed intelligence. I study how multiple AI systems, from expert learners to Generative AI-based agents, can cooperate, learn and optimize together when data, compute and decisions are spread across a systems and networks. I use distributed optimization and learning, decentralized systems, game theory, and theory of ML, together with the distributed computing and algorithms for scalable approaches.
+I am a doctoral student in Machine Learning at [Halmstad University](https://www.hh.se/english.html) and a member of the [Center for Applied Intelligent Systems Research (CAISR)](https://www.hh.se/english/research/our-research/research-at-the-school-of-information-technology/center-for-applied-intelligent-systems-research-caisr.html). My research focuses on the algorithmic and theoretical foundations of multi-agent systems and distributed intelligence. I study how intelligent systems cooperate, learn, reason, and solve problems collectively, drawing on learning theory, optimization, game theory, and distributed algorithms.
 
-Alongside my doctoral research, I bring more than 8 years of active industry experience at J.P. Morgan & Chase, Rakuten, Visa, Capital One, and Volvo, building federated learning, information retrieval, and generative AI systems at production scale. This continuous real-world experience grounds my theoretical research in the practical constraints and impact of AI research.
+My industry experience spans research, engineering, and technical leadership at J.P. Morgan, Rakuten, Visa, and Capital One, with ongoing research at Volvo. My expertise includes machine learning, decentralized learning, information retrieval, and high-performance distributed systems. My work connects mathematical foundations and algorithm design with the development of efficient, scalable intelligent systems.
 """
 
 # Features to enable
