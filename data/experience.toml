@@ -1,6 +1,7 @@
 # data/experience.toml
 # One [[experience]] per role. Dates are "YYYY-MM"; an end_date in the future
 # (or none) is shown as "Present".
+# company_logo is an optional image URL; wide wordmarks and square icons both work.
 # focus is an optional bold line shown above the description.
 
 [[experience]]
@@ -12,7 +13,7 @@ start_date = "2026-03"
 end_date = "2029-11"
 description = "Agentic AI, model merging and federated learning"
 company_url = "https://www.volvo.com/en/"
-company_favicon = "https://assets.volvo.com/is/image/VolvoInformationTechnologyAB/Volvo-Spread-Word-Mark-Black-7?qlt=82&wid=2560&ts=1751547043001&dpr=off&fit=constrain&fmt=png-alpha"
+company_logo = "https://assets.volvo.com/is/image/VolvoInformationTechnologyAB/Volvo-Spread-Word-Mark-Black-7?qlt=82&wid=2560&ts=1751547043001&dpr=off&fit=constrain&fmt=png-alpha"
 
 [[experience]]
 title = "Doctoral Student in Machine Learning"
@@ -23,7 +24,7 @@ start_date = "2025-12"
 end_date = "2029-11"
 description = "Multi-agent systems and distributed intelligence"
 company_url = "https://www.hh.se/english.html"
-company_favicon = "https://www.hh.se/images/18.5a3f038a1683708262e1f81f/1550842088798/halmstad_normal.svg"
+company_logo = "https://www.hh.se/images/18.5a3f038a1683708262e1f81f/1550842088798/halmstad_normal.svg"
 
 [[experience]]
 title = "Principal Machine Learning Engineer"
@@ -34,7 +35,7 @@ start_date = "2025-07"
 end_date = "2025-11"
 description = "Research in Generative AI and Vector Search Engineering Optimizations"
 company_url = "https://www.capitalone.com/"
-company_favicon = "https://www.capitalone.com/favicon.ico"
+company_logo = "https://www.capitalone.com/favicon.ico"
 
 [[experience]]
 title = "Principal Research Engineer"
@@ -45,7 +46,7 @@ start_date = "2025-01"
 end_date = "2025-07"
 description = "Research in Generative AI in Time Series Domain for Industrial Automation"
 company_url = "https://www.uptimeai.com/"
-company_favicon = "https://www.uptimeai.com/wp-content/themes/uptimeai/assets/images/uptimeai-logo.svg"
+company_logo = "https://www.uptimeai.com/wp-content/themes/uptimeai/assets/images/uptimeai-logo.svg"
 
 [[experience]]
 title = "Staff Software Engineer"
@@ -56,7 +57,7 @@ start_date = "2023-12"
 end_date = "2024-12"
 description = "Software Development and Engineering in Federated Learning for Payment Fraud Prevention"
 company_url = "https://www.visa.com/"
-company_favicon = "https://www.visa.com/api/image-proxy?path=%2Fcontent%2Fdam%2Fvisa%2Fheader%2FVectorBlue.png"
+company_logo = "https://www.visa.com/api/image-proxy?path=%2Fcontent%2Fdam%2Fvisa%2Fheader%2FVectorBlue.png"
 
 
 [[experience]]
@@ -68,7 +69,7 @@ start_date = "2022-07"
 end_date = "2023-12"
 description = "Software Development and Research in Vector Search for e-commerce at scale"
 company_url = "https://global.rakuten.com/corp/"
-company_favicon = "https://global.rakuten.com/corp/assets/img/common/logo.svg"
+company_logo = "https://global.rakuten.com/corp/assets/img/common/logo.svg"
 
 [[experience]]
 title = "Senior Associate"
@@ -79,7 +80,7 @@ start_date = "2019-02"
 end_date = "2022-07"
 description = "Software Development and Research in Federated Learning and Anomaly Detection for Blockchain Networks"
 company_url = "https://www.jpmorganchase.com/"
-company_favicon = "https://www.jpmorganchase.com/content/dam/jpmorganchase/images/logos/jpmc-logo.svg"
+company_logo = "https://www.jpmorganchase.com/content/dam/jpmorganchase/images/logos/jpmc-logo.svg"
 
 [[experience]]
 title = "Associate Software Engineer"
@@ -90,3 +91,4 @@ start_date = "2018-07"
 end_date = "2019-02"
 description = "Software Development in Distributed Cluster for Storage"
 company_url = "https://www.cohesity.com/"
+company_logo = "https://www.cohesity.com/content/dam/cohesity/live/cohesity-logo-black-green.svg"

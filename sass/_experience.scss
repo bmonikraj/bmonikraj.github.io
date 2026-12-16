@@ -70,14 +70,51 @@
     }
   }
 
-  // Company logos vary wildly in aspect ratio (square icons vs. wide wordmarks);
-  // a fixed box with object-fit keeps every mark the same visual size.
-  .company-favicon {
-    height: 18px;
-    width: 24px;
-    object-fit: contain;
-    object-position: left center;
-    flex-shrink: 0;
+  // Logo at the top right of the card. Logos run from square icons to very wide
+  // wordmarks, and some SVGs have no intrinsic size, so each one scales to fit
+  // the same slot.
+  .experience-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.5rem;
+
+    > * {
+      grid-column: 1;
+    }
+
+    > .company-logo {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      align-self: start;
+    }
+
+    @media (max-width: 768px) {
+      grid-template-columns: minmax(0, 1fr);
+
+      > .company-logo {
+        grid-column: 1;
+        grid-row: auto;
+        justify-self: start;
+        margin-bottom: 0.75rem;
+      }
+    }
+  }
+
+  .company-logo {
+    display: inline-flex;
+    align-items: center;
+
+    img {
+      display: block;
+      width: 150px;
+      height: 36px;
+      object-fit: contain;
+      object-position: right center;
+
+      @media (max-width: 768px) {
+        object-position: left center;
+      }
+    }
   }
 
   .experience-location {
@@ -148,5 +185,16 @@
     .experience-company {
       font-size: 1rem;
     }
+  }
+}
+
+// Most of the logos are dark on transparent, so dark mode gives them a light plate.
+.dark-mode .page-experience .company-logo {
+  padding: 0.4rem 0.6rem;
+  background-color: #fff;
+  border-radius: 6px;
+
+  img {
+    object-position: center;
   }
 }

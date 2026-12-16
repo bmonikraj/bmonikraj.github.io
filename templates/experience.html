@@ -14,9 +14,9 @@
 
         <div class="experience-content">
             <header class="experience-header">
+                {% if exp.company_logo %}<span class="company-logo"><img src="{{ exp.company_logo }}" alt="" loading="lazy" onerror="this.parentElement.remove()"></span>{% endif %}
                 <h3 class="experience-title">{{ exp.title }}</h3>
                 <div class="experience-company">
-                    {% if exp.company_favicon %}<img class="company-favicon" src="{{ exp.company_favicon }}" alt="" loading="lazy">{% endif %}
                     <a href="{{ exp.company_url }}" target="_blank" rel="noopener noreferrer">{{ exp.company }}</a>
                     {% if exp.location %}<span class="experience-location">• {{ exp.location }}</span>{% endif %}
                 </div>
