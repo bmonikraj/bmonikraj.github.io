@@ -164,3 +164,23 @@ venue_short = "NeurIPS"
 track_short = "AABA4ET Workshop"
 abstract = "Enterprise systems rely heavily on LLM agents with typically large models(with parameters) to execute multi-step procedures. They use a dynamic approach; first the agent creates a plan and uses it to execute the input query and generate output. These agents do not require any offline preparation, yet they still fail in producing consistent results despite using a powerful model, rendering them unreliable. We presume that dynamic re-planning not only causes structural drifts, but also amounts to repeated redundant token costs. Existing literature points towards Localized task decomposition bounds updates within sub-tasks, complementing prior efforts that employ graph constraints, delta patching, and topological separation to safeguard global dependencies to mitigate the shortcomings, which motivates us to study a hybrid approach of query resolution that involves decoupling of planning and execution paths and employing DAGs(Directed Acyclic Graphs) to represent pre-defined workflows. We conducted two studies in closed environment setup. First, we study two different systems across a custom benchmark and do a cost analysis; one uses traditional dynamic approach and other one uses the hybrid approach. Then we study the novel hybrid system against three graph compiler models of different sizes. Results obtained from these studies suggest that the hybrid approach is more reliable, accurate and cheaper and that smaller compiler model performs fairly in ingestion phase, hence supporting central claim that small model executing a well-structured, pre-compiled plan is cheaper and more reliable than dynamic re-planning."
 url = "https://neurips.cc/virtual/2026/loc/sydney/160078"
+
+[[publication]]
+type = "article"
+title = "Weight-Space Graph Signal Processing for Multi-Resolution Model Merging"
+selected = true
+date = "2027-04"
+author = [
+    "*Monik Raj Behera*",
+    "Zhan Su",
+    "Prayag Tiwari",
+    "Zahra Taghiyarrenani",
+    "Yuantao Fan",
+    "Thorsteinn S. Rögnvaldsson",
+]
+venue = "15th International Conference on Learning Representations (ICLR 2027)"
+venue_short = "ICLR"
+venue_type = "conference"
+track_short = "Main Track"
+abstract = "Model merging often suffers from destructive interference arising from conflicting parameter updates across tasks. Prior work has proposed various methods in Euclidean parameter space to mitigate this issue. However, it remains unclear how to identify which components of the parameters cause interference and which can be safely shared. To address this, we study model merging with graph signal processing and propose a novel model merging method, Spectral Graph Merging (SGM), based on a multi-resolution merging process. By viewing weight matrices as bipartite neuron-interaction graphs, we apply graph wavelet transformation to decompose the task vectors into low-frequency components capturing shared global structure and higher-frequency components associated with task-specific conflicts. SGM then reduces the interference in the high-frequency components while aggregating the low-frequency components. Evaluation results on MergeBench and OptMerge benchmarks demonstrate that SGM outperforms state-of-the-art merging methods on both benchmarks, while maintaining robust reasoning and safety under highly conflicting task combinations. Our results also indicate that exploiting spectral structure in weight space provides a principled and effective mechanism for mitigating destructive interference in large-scale model merging."
+url = "https://openreview.net/forum?id=rq0YmhI2gJ"
