@@ -10,6 +10,10 @@ compile_sass = true
 # No on-site search, so no search index
 build_search_index = false
 
+# A blog post's post.html is served as the post itself (see templates/blog-post.html),
+# so it is not also copied out as a separate file.
+ignored_content = ["**/post.html"]
+
 [markdown]
 
 [markdown.highlighting]
@@ -61,6 +65,10 @@ url = "/engagements/"
 [[extra.menu]]
 name = "Service & Teaching"
 url = "/services/"
+
+[[extra.menu]]
+name = "Blog"
+url = "/blog/"
 
 # Colour theme — "Academic Blue": near-black ink-indigo headings on a cool paper
 # canvas, with one deep, restrained blue accent. All text pairs pass WCAG AA:

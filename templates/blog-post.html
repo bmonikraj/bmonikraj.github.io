@@ -1,0 +1,17 @@
+{#- A blog post is the post.html in its folder (content/blog/<folder>/post.html),
+    served exactly as written: no site layout is added, and the folder's other
+    files are copied next to it. A post with extra.external_url redirects there. -#}
+{%- if page.extra.external_url -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{{ page.title }}</title>
+    <link rel="canonical" href="{{ page.extra.external_url }}">
+    <meta http-equiv="refresh" content="0; url={{ page.extra.external_url }}">
+</head>
+<body><p><a href="{{ page.extra.external_url }}">{{ page.title }}</a></p></body>
+</html>
+{%- else -%}
+{{ load_data(path="content/" ~ page.colocated_path ~ "post.html", format="plain") | safe }}
+{%- endif -%}

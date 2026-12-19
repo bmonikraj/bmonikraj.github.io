@@ -143,3 +143,22 @@ a.pub-title:hover {
     line-height: 1.6;
   }
 }
+
+// Blog page (templates/blog.html): the same list design as publications
+.page-blog .blog-list {
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+.blog-summary {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--secondary-color);
+}
+
+.blog-empty {
+  text-align: center;
+  color: var(--secondary-color);
+}
+

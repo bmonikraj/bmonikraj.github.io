@@ -1,0 +1,25 @@
+{% extends "section-page.html" %}
+
+{% block page_class %}page-blog{% endblock page_class %}
+
+{% block section_body %}
+<div class="blog-list">
+    {% if section.pages %}
+    <ol class="pub-list pub-card">
+        {% for post in section.pages %}
+        {% set link = post.extra.external_url | default(value=post.permalink) %}
+        <li class="pub-entry blog-entry">
+            <a class="pub-title" href="{{ link }}"{% if post.extra.external_url %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ post.title }}</a>
+            <div class="publication-meta">
+                <time class="publication-year" datetime="{{ post.date }}">{{ post.date | date(format="%d %b %Y") }}</time>
+                {% if post.extra.external_url %}<span class="publication-track">External ↗</span>{% endif %}
+            </div>
+            {% if post.description %}<p class="blog-summary">{{ post.description }}</p>{% endif %}
+        </li>
+        {% endfor %}
+    </ol>
+    {% else %}
+    <p class="blog-empty">No posts yet.</p>
+    {% endif %}
+</div>
+{% endblock section_body %}
