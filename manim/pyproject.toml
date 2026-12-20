@@ -1,0 +1,25 @@
+[project]
+name = "blog-animations"
+version = "0.1.0"
+description = "Manim scenes for the blog posts in content/blog/"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "manim>=0.19",
+    "ziamath>=0.13",
+]
+
+[tool.uv]
+package = false
+# Only uv-managed Python, never the system one.
+python-preference = "only-managed"
+
+# pycairo (needed by manim) compiles against Cairo. setup.sh builds Cairo from source
+# into .deps/ and points the build there; pkg-config itself comes from PyPI, for this
+# build only. Nothing outside this folder is used or installed.
+[tool.uv.extra-build-dependencies]
+pycairo = ["pkgconf"]
+
+# Tools that setup.sh uses to compile Cairo into .deps/. They live in this project's
+# own .venv (installed first with `uv sync --only-group dev`), never system-wide.
+[dependency-groups]
+dev = ["meson>=1.4", "ninja>=1.11"]

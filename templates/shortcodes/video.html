@@ -1,0 +1,8 @@
+{#- A video from the post's folder, with an optional caption.
+    {{ video(src="demo.mp4", poster="demo.jpg", caption="What it shows") }}
+    Optional: autoplay=true (starts muted, loops), loop=false. -#}
+{%- set autoplay = autoplay | default(value=false) -%}
+<figure class="post-figure post-video">
+    <video src="{{ src }}"{% if poster %} poster="{{ poster }}"{% endif %} controls muted playsinline preload="metadata"{% if loop | default(value=true) %} loop{% endif %}{% if autoplay %} autoplay{% endif %}></video>
+    {% if caption %}<figcaption>{{ caption | markdown(inline=true) | safe }}</figcaption>{% endif %}
+</figure>

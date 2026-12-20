@@ -10,14 +10,18 @@ compile_sass = true
 # No on-site search, so no search index
 build_search_index = false
 
-# A blog post's post.html is served as the post itself (see templates/blog-post.html),
-# so it is not also copied out as a separate file.
-ignored_content = ["**/post.html"]
-
 [markdown]
+# Blog posts are Markdown: footnotes collect at the end, and GitHub style alerts
+# (> [!NOTE], > [!TIP], ...) become styled callouts. Math is rendered in the browser
+# by KaTeX (static/js/math.js), as Zola has no math support of its own.
+bottom_footnotes = true
+github_alerts = true
 
 [markdown.highlighting]
 theme = "catppuccin-mocha"
+# An empty "math" language, so ```math blocks keep that label for KaTeX to find
+# (unknown languages are otherwise relabelled "plain").
+extra_grammars = ["syntaxes/math.json"]
 
 [extra]
 # Put all your custom variables here

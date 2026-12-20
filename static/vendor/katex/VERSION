@@ -1,0 +1,4 @@
+KaTeX 0.19.1 (MIT), from the npm package katex@0.19.1
+(integrity sha512-jG8uKntjSEcm2EpQOh0XturpPuuC9r3Sq5HLHdsFdWZT27E672SF19QEi+of0/YeOy15lDgRhKvr5614uRrEfA==).
+Only the minified build, auto-render and the woff2 fonts are kept; browsers load woff2
+first, so the woff/ttf fallbacks named in katex.min.css are not needed.

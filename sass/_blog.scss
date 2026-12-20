@@ -1,0 +1,511 @@
+// Blog posts (templates/blog-post.html). Every post is Markdown rendered into
+// .post-body, so these rules are the whole look of a post: header, contents list,
+// typography, tables, code, figures, video and math. Colours come from the site
+// variables, so light and dark mode follow the rest of the site.
+
+.blog-post {
+  --post-measure: 46rem;
+  --toc-width: 14rem;
+  padding: 3.5rem 0 5rem;
+}
+
+// Header -----------------------------------------------------------------
+
+.post-header {
+  max-width: var(--post-measure);
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.post-back {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--secondary-color);
+
+  &:hover {
+    color: var(--accent-color);
+  }
+}
+
+.post-title {
+  font-family: var(--display-font);
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--primary-color);
+  position: relative;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1rem;
+
+  // Same short rule as the section titles.
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 56px;
+    height: 3px;
+    border-radius: 2px;
+    background-color: var(--accent-color);
+  }
+
+  @media (max-width: 768px) {
+    font-size: 2rem;
+  }
+}
+
+.post-subtitle {
+  font-size: 1.1rem;
+  color: var(--secondary-color);
+  margin-bottom: 1rem;
+}
+
+.post-authors {
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+
+  .me {
+    font-weight: 700;
+    color: var(--primary-color);
+  }
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.post-reading {
+  font-size: 0.85rem;
+  color: var(--secondary-color);
+}
+
+.post-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+
+  .pub-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.95rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    background-color: color-mix(in srgb, var(--accent-color) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-color) 30%, transparent);
+    border-radius: var(--radius-pill);
+
+    &:hover {
+      color: white;
+      background-color: var(--accent-fill);
+    }
+
+    &.is-pending {
+      color: var(--secondary-color);
+      background: none;
+      border-style: dashed;
+      cursor: default;
+
+      em {
+        font-weight: 400;
+      }
+    }
+  }
+}
+
+// Layout: body column, with the contents list beside it on wide screens -----
+
+.post-layout {
+  display: grid;
+  grid-template-columns: minmax(0, var(--post-measure));
+  justify-content: center;
+  gap: 3rem;
+}
+
+.has-toc .post-layout {
+  @media (min-width: 1180px) {
+    grid-template-columns: var(--toc-width) minmax(0, var(--post-measure));
+    // Keep the text column centred under the header.
+    margin-left: calc(-1 * (var(--toc-width) + 3rem));
+  }
+}
+
+.post-toc {
+  font-size: 0.88rem;
+
+  details {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 0.9rem 1.1rem;
+  }
+
+  summary {
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-color);
+  }
+
+  ol {
+    list-style: none;
+    margin-top: 0.6rem;
+
+    ol {
+      margin: 0.25rem 0 0.25rem 0.9rem;
+      font-size: 0.84rem;
+    }
+  }
+
+  li {
+    line-height: 1.35;
+  }
+
+  // A hairline between entries: the top-level list and each nested list.
+  li + li {
+    border-top: 1px solid var(--border-color);
+  }
+
+  a {
+    display: block;
+    padding: 0.4rem 0;
+    color: var(--secondary-color);
+
+    &:hover {
+      color: var(--accent-color);
+    }
+  }
+
+  @media (min-width: 1180px) {
+    details {
+      position: sticky;
+      top: calc(var(--nav-height) + 1.5rem);
+      max-height: calc(100vh - var(--nav-height) - 3rem);
+      overflow-y: auto;
+    }
+  }
+}
+
+.post-footer {
+  max-width: var(--post-measure);
+  margin: 3rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+// Typography of the Markdown body --------------------------------------------
+
+.prose {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+
+  > * + * {
+    margin-top: 1.1rem;
+  }
+
+  p,
+  ul,
+  ol,
+  blockquote,
+  table,
+  pre,
+  figure {
+    margin-bottom: 0;
+  }
+
+  h2,
+  h3,
+  h4 {
+    color: var(--primary-color);
+    scroll-margin-top: calc(var(--nav-height) + 1rem);
+    margin-bottom: 0;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+    margin-top: 2.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  h4 {
+    font-size: 1.05rem;
+    margin-top: 1.5rem;
+  }
+
+  // Heading self-links (templates/anchor-link.html), shown on hover.
+  .heading-anchor {
+    margin-left: 0.4rem;
+    font-weight: 400;
+    color: var(--border-color);
+    opacity: 0;
+
+    &:focus-visible {
+      opacity: 1;
+    }
+  }
+
+  h2:hover .heading-anchor,
+  h3:hover .heading-anchor,
+  h4:hover .heading-anchor {
+    opacity: 1;
+    color: var(--accent-color);
+  }
+
+  a:not(.heading-anchor) {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent-color) 40%, transparent);
+    text-underline-offset: 0.18em;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  strong {
+    color: var(--primary-color);
+  }
+
+  ul,
+  ol {
+    padding-left: 1.4rem;
+
+    li + li {
+      margin-top: 0.35rem;
+    }
+
+    li > ul,
+    li > ol {
+      margin-top: 0.35rem;
+    }
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 2.5rem 0;
+  }
+
+  // Plain blockquote: a quiet callout (good for a TL;DR or key takeaway).
+  blockquote {
+    padding: 1rem 1.25rem;
+    background-color: color-mix(in srgb, var(--accent-color) 6%, var(--card-background));
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-color);
+    border-radius: var(--radius-sm);
+
+    > * + * {
+      margin-top: 0.75rem;
+    }
+
+    p {
+      margin-bottom: 0;
+    }
+  }
+
+  // GitHub style alerts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION].
+  // Zola renders <blockquote class="markdown-alert-note">; the label comes from here.
+  [class^="markdown-alert-"]::before {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-color);
+  }
+
+  .markdown-alert-note::before { content: "Note"; }
+  .markdown-alert-tip::before { content: "Tip"; }
+  .markdown-alert-important::before { content: "Important"; }
+  .markdown-alert-warning::before { content: "Warning"; }
+  .markdown-alert-caution::before { content: "Caution"; }
+
+  .markdown-alert-warning,
+  .markdown-alert-caution {
+    border-left-color: #C2410C;
+
+    &::before {
+      color: #C2410C;
+    }
+  }
+
+  // Code
+  code {
+    font-family: var(--mono-font);
+    font-size: 0.88em;
+  }
+
+  :not(pre) > code {
+    padding: 0.1em 0.35em;
+    background-color: color-mix(in srgb, var(--accent-color) 9%, transparent);
+    border-radius: 4px;
+  }
+
+  pre {
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.55;
+
+    code {
+      font-size: inherit;
+    }
+  }
+
+  // Tables: a card with hairlines, numbers in tabular figures.
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    font-size: 0.92rem;
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+  }
+
+  th,
+  td {
+    padding: 0.55rem 0.85rem;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+  }
+
+  // Aligned figures in the number columns only (in Inter they would also space
+  // out the hyphens of names such as Llama-3.2-3B).
+  td:not(:first-child) {
+    font-variant-numeric: tabular-nums;
+  }
+
+  th {
+    font-weight: 600;
+    color: var(--primary-color);
+    background-color: color-mix(in srgb, var(--accent-color) 6%, transparent);
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  // Wide tables scroll sideways on small screens instead of squeezing.
+  @media (max-width: 640px) {
+    table {
+      display: block;
+      overflow-x: auto;
+    }
+  }
+
+  // Images and video
+  img,
+  video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: var(--radius-sm);
+  }
+
+  video {
+    width: 100%;
+    background-color: #0F1426;
+  }
+
+  .post-figure {
+    margin: 2rem 0;
+
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--secondary-color);
+      text-align: center;
+    }
+  }
+
+  // Algorithm box (templates/shortcodes/algorithm.html): a ruled block in the
+  // style of a paper's algorithm environment.
+  .post-algorithm {
+    margin: 2rem 0;
+    border-top: 2px solid var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    font-size: 0.94rem;
+
+    figcaption {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--border-color);
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    .post-algorithm-body {
+      padding: 0.6rem 0 0.8rem;
+
+      > :first-child { margin-top: 0; }
+      > :last-child { margin-bottom: 0; }
+      p { margin: 0.35rem 0; }
+
+      ol, ul {
+        margin: 0.3rem 0;
+        padding-left: 1.4rem;
+      }
+
+      li {
+        margin: 0.25rem 0;
+      }
+
+      li > ol,
+      li > ul {
+        margin-top: 0.2rem;
+      }
+
+      em {
+        color: var(--secondary-color);
+      }
+
+      .katex {
+        font-size: 1em;
+      }
+    }
+  }
+
+  // Math (static/js/math.js)
+  .math-display,
+  .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.25rem 0;
+  }
+
+  .katex {
+    font-size: 1.08em;
+  }
+
+  // Footnotes (bottom_footnotes in config.toml)
+  .footnotes {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+  }
+}

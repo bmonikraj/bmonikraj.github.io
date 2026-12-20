@@ -1,0 +1,13 @@
+{#- A boxed algorithm, written in Markdown (lists, bold, $`math`$ all work inside).
+
+    {% algorithm(title="Algorithm 1: Spectral Graph Merging (SGM)") %}
+    **Input:** ...
+    1. first step
+    {% end %}
+-#}
+<figure class="post-algorithm">
+  {%- if title %}<figcaption>{{ title | markdown(inline=true) | safe }}</figcaption>{% endif %}
+  <div class="post-algorithm-body">
+{{ body | markdown | safe }}
+  </div>
+</figure>

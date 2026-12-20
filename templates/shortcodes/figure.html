@@ -1,0 +1,7 @@
+{#- An image from the post's folder with a caption. (A plain ![alt](file.png) also
+    works; use this when the image needs a caption or a narrower width.)
+    {{ figure(src="plot.png", alt="Describe the image", caption="Caption *with* Markdown", width="70%") }} -#}
+<figure class="post-figure">
+    <img src="{{ src }}" alt="{{ alt | default(value="") }}" loading="lazy"{% if width %} style="width: {{ width }}"{% endif %}>
+    {% if caption %}<figcaption>{{ caption | markdown(inline=true) | safe }}</figcaption>{% endif %}
+</figure>

@@ -4,6 +4,7 @@ description = "Notes on research, ideas and experiments"
 sort_by = "date"
 template = "blog.html"
 page_template = "blog-post.html"
+insert_anchor_links = "right"
 
 [extra]
 eyebrow = "Writing"
@@ -12,26 +13,57 @@ eyebrow = "Writing"
 <!--
 HOW BLOG POSTS WORK
 
-Each post is one folder in content/blog/ holding everything it needs:
+A post is a folder holding one Markdown file plus the files it uses:
 
     content/blog/<folder>/
-        index.md      front matter only: title, date, description, link (see below)
-        post.html     the post itself, a complete self-contained HTML page
-        figure.png    any images, videos, data files, ... the post uses
+        index.md      the post: front matter + Markdown
+        figure.png    images, videos, data ... referred to by bare file name
+        demo.mp4
 
-The site serves post.html exactly as written (no site header or styling is added),
-and copies every other file in the folder next to it. So inside post.html, refer
-to your files by bare name: <img src="figure.png">, <video src="demo.mp4" controls>.
+Every post gets the same layout (header, contents list, typography, colours, light
+and dark mode) from templates/blog-post.html and sass/_blog.scss. A post only
+writes content; to change how all posts look, edit those two files.
 
-The post's link is /blog/<folder>/ unless index.md sets `path` to choose it,
-e.g. path = "blog/model-merging" or path = "notes/2027/spectral-merging".
+Front matter (all of [extra] is optional):
 
-A post hosted elsewhere (Medium, Substack, a lab page, ...) needs only index.md
-with [extra] external_url = "https://..."; the Blog page links straight there,
-its own link redirects there, and no post.html is needed.
+    +++
+    title = "Post title"
+    date = 2027-01-15
+    description = "One line, shown under the title and in the blog list"
+    # path = "blog/custom-link"      optional; default link is /blog/<folder>/
+    # draft = true                    keeps it off the live site
 
-Posts are listed newest first by date. `draft = true` keeps a post off the
-live site; preview drafts with: zola serve --drafts
+    [extra]
+    authors = ["Monik Raj Behera", "Coauthor"]
+    venue = "ICLR 2027 · Main Track"
+    links = [
+        { name = "Paper", url = "https://..." },
+        { name = "Code", note = "to be released" },   # no url: shown greyed out
+    ]
+    # toc = false                     hide the contents list
+    # math = false                    skip loading KaTeX
+    +++
 
-content/blog/example-post/ is a draft to copy from.
+In the Markdown:
+
+    ## Section           second level headings form the contents list (### nest under)
+    ![Alt text](figure.png)
+    {{ figure(src="figure.png", alt="...", caption="Caption", width="70%") }}
+    {{ video(src="demo.mp4", poster="demo.jpg", caption="Caption") }}
+    {%/* algorithm(title="Algorithm 1: Name") */%}   a ruled algorithm box; the body is
+    ... Markdown lists and $`math`$ ...               Markdown, up to the closing tag
+    {%/* end */%}
+    $`x_i^2`$            inline math (safe form: Markdown never touches it)
+    ```math              display math (safe form)
+    \mathcal{L} = \sum_i \lVert x_i \rVert^2
+    ```
+    $x^2$, $$x^2$$       also work for simple formulas
+    > [!NOTE]            callouts: NOTE, TIP, IMPORTANT, WARNING, CAUTION
+    Text[^1]             footnotes, with [^1]: the note, anywhere below
+
+A post hosted elsewhere: front matter only, with template = "blog-redirect.html"
+and [extra] external_url = "https://...". The blog list links straight there.
+
+Posts are listed newest first. Preview drafts with: zola serve --drafts
+content/blog/example-post/ is a draft showing every feature.
 -->

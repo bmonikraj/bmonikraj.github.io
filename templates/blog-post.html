@@ -1,17 +1,100 @@
-{#- A blog post is the post.html in its folder (content/blog/<folder>/post.html),
-    served exactly as written: no site layout is added, and the folder's other
-    files are copied next to it. A post with extra.external_url redirects there. -#}
-{%- if page.extra.external_url -%}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <title>{{ page.title }}</title>
-    <link rel="canonical" href="{{ page.extra.external_url }}">
-    <meta http-equiv="refresh" content="0; url={{ page.extra.external_url }}">
-</head>
-<body><p><a href="{{ page.extra.external_url }}">{{ page.title }}</a></p></body>
-</html>
-{%- else -%}
-{{ load_data(path="content/" ~ page.colocated_path ~ "post.html", format="plain") | safe }}
-{%- endif -%}
+{#- The one layout for every blog post. A post is only Markdown plus front matter
+    (content/blog/<folder>/index.md); everything visual comes from here and from
+    sass/_blog.scss, so all posts share the same header, contents list and styling.
+
+    Front matter read here (all optional except title and date):
+      description        one-line summary: shown under the title and in the blog list
+      [extra]
+      authors = []       author names; config.extra.name is highlighted
+      venue = ""         a tag next to the date, e.g. "ICLR 2027 · Main Track"
+      links = []         buttons: { name = "Paper", url = "..." }; leave url out and
+                         set note = "to be released" for something not public yet
+      toc = false        hide the contents list (shown when a post has 2+ headings)
+      math = false       skip loading KaTeX for a post with no equations
+      reading_time = 4   override the minutes shown; Zola counts every LaTeX token as a
+                         word, so posts heavy in math read faster than it estimates
+    A post hosted elsewhere sets template = "blog-redirect.html" and
+    extra.external_url instead (see templates/blog-redirect.html).
+-#}
+{% extends "base.html" %}
+
+{% block head %}
+{% if page.extra.math | default(value=true) %}
+<link rel="stylesheet" href="{{ get_url(path="vendor/katex/katex.min.css") }}">
+{% endif %}
+{% endblock head %}
+
+{% block content %}
+{# The contents list: second level headings, with their third level children. #}
+{% set show_toc = page.extra.toc | default(value=true) and page.toc | length >= 2 %}
+{% set blog = get_section(path="blog/_index.md", metadata_only=true) %}
+
+<article class="blog-post{% if show_toc %} has-toc{% endif %}">
+    <div class="container">
+        <header class="post-header">
+            <a class="post-back" href="{{ blog.permalink }}">← {{ blog.title }}</a>
+            <h1 class="post-title">{{ page.title }}</h1>
+            {% if page.description %}<p class="post-subtitle">{{ page.description }}</p>{% endif %}
+
+            {% if page.extra.authors %}
+            <p class="post-authors">
+                {% for a in page.extra.authors %}<span{% if a == config.extra.name %} class="me"{% endif %}>{{ a }}</span>{% if not loop.last %}, {% endif %}{% endfor %}
+            </p>
+            {% endif %}
+
+            <div class="post-meta">
+                <time class="publication-year" datetime="{{ page.date }}">{{ page.date | date(format="%d %b %Y") }}</time>
+                {% if page.extra.venue %}<span class="publication-venue">{{ page.extra.venue }}</span>{% endif %}
+                <span class="post-reading">{{ page.extra.reading_time | default(value=page.reading_time) }} min read</span>
+            </div>
+
+            {% if page.extra.links %}
+            <div class="pub-links post-links">
+                {% for l in page.extra.links %}
+                {% if l.url %}
+                <a href="{{ l.url }}" class="pub-link" target="_blank" rel="noopener noreferrer">{{ l.name }}</a>
+                {% else %}
+                <span class="pub-link is-pending" aria-disabled="true">{{ l.name }}{% if l.note %} <em>({{ l.note }})</em>{% endif %}</span>
+                {% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
+        </header>
+
+        <div class="post-layout">
+            {% if show_toc %}
+            <nav class="post-toc" aria-label="Contents">
+                <details open>
+                    <summary>Contents</summary>
+                    <ol>
+                        {% for h in page.toc %}
+                        <li><a href="#{{ h.id }}">{{ h.title }}</a>
+                            {% if h.children %}
+                            <ol>{% for c in h.children %}<li><a href="#{{ c.id }}">{{ c.title }}</a></li>{% endfor %}</ol>
+                            {% endif %}
+                        </li>
+                        {% endfor %}
+                    </ol>
+                </details>
+            </nav>
+            {% endif %}
+
+            <div class="post-body prose">
+                {{ page.content | safe }}
+            </div>
+        </div>
+
+        <footer class="post-footer">
+            <a class="post-back" href="{{ blog.permalink }}">← All posts</a>
+        </footer>
+    </div>
+</article>
+{% endblock content %}
+
+{% block scripts %}
+{% if page.extra.math | default(value=true) %}
+<script src="{{ get_url(path="vendor/katex/katex.min.js") }}" defer></script>
+<script src="{{ get_url(path="vendor/katex/auto-render.min.js") }}" defer></script>
+<script src="{{ get_url(path="js/math.js") }}" defer></script>
+{% endif %}
+{% endblock scripts %}
