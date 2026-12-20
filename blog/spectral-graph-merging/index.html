@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    
+    
+    
+        
+    
+
+    
+    
+        
+    
+
+    
+
+    
+    
+    
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+            
+            
+        
+    
+
+    <title>Spectral Graph Merging (SGM): From Model Weights to Graph Signals | Monik Raj Behera</title>
+    <meta name="description" content="How graph wavelets help combine independently fine-tuned models while reducing interference between tasks.">
+    <meta name="author" content="Monik Raj Behera">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://bmonikraj.github.io/blog/spectral-graph-merging/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Spectral Graph Merging (SGM): From Model Weights to Graph Signals">
+    <meta property="og:description" content="How graph wavelets help combine independently fine-tuned models while reducing interference between tasks.">
+    <meta property="og:url" content="https://bmonikraj.github.io/blog/spectral-graph-merging/">
+    <meta property="og:site_name" content="Monik Raj Behera">
+    <meta property="og:image" content="https:&#x2F;&#x2F;bmonikraj.github.io&#x2F;processed_images&#x2F;Profile.7bae41d17ff05f83.jpg">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="600">
+    <meta property="og:image:alt" content="Monik Raj Behera">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Spectral Graph Merging (SGM): From Model Weights to Graph Signals">
+    <meta name="twitter:description" content="How graph wavelets help combine independently fine-tuned models while reducing interference between tasks.">
+    <meta name="twitter:image" content="https:&#x2F;&#x2F;bmonikraj.github.io&#x2F;processed_images&#x2F;Profile.7bae41d17ff05f83.jpg">
+    <meta name="twitter:creator" content="@raj_monik">
+
+    <!-- Structured data: Person schema for knowledge-panel / rich-result eligibility -->
+    
+    
+        
+            
+        
+    
+        
+            
+        
+    
+        
+            
+        
+    
+        
+    
+        
+            
+        
+    
+        
+            
+        
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Monik Raj Behera",
+        "url": "https://bmonikraj.github.io",
+        "image": "https://bmonikraj.github.io/processed_images/Profile.7bae41d17ff05f83.jpg",
+        "jobTitle": "Doctoral Student in Machine Learning",
+        
+        "worksFor": {
+            "@type": "Organization",
+            "name": "Halmstad University",
+            "url": "https://www.hh.se/english/information-english/search-staff.html?person=22542F17-CEA5-49B7-94B4-9356AB807781"
+        },
+        
+        "email": "mailto:monik.raj.behera@hh.se",
+        "sameAs": ["https://scholar.google.com/citations?hl=en&user=Lrz4h9AAAAAJ&view_op=list_works&sortby=pubdate","https://github.com/bmonikraj","https://in.linkedin.com/in/bmonikraj","https://orcid.org/0000-0001-9385-2533","https://x.com/raj_monik"]
+    }
+    </script>
+
+    <!-- Fonts (only the weights the stylesheet uses) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://bmonikraj.github.io/style.css">
+
+    
+    
+    
+    <style>
+        :root {
+            --primary-color: #1B2340;
+            --secondary-color: #545B6B;
+            --accent-color: #2B4CB3;
+            --text-color: #1A1D29;
+            --background-color: #F4F5F7;
+            --card-background: #FFFFFF;
+            --border-color: #E1E4E8;
+            /* Light-mode values in every theme: they back solid fills that carry white text. */
+            --ink-color: #1B2340;
+            --accent-fill: #2B4CB3;
+        }
+        .dark-mode {
+            --text-color: #ECEBE6;
+            --background-color: #0E1220;
+            --card-background: #171B2C;
+            --border-color: #262B3D;
+            --primary-color: #A6B0E8;
+            --secondary-color: #9BA3B8;
+            --accent-color: #8FA4FF;
+        }
+    </style>
+    
+
+    <link rel="icon" href="https://bmonikraj.github.io/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="https://bmonikraj.github.io/avataaars.png">
+    <link rel="apple-touch-icon" href="https://bmonikraj.github.io/avataaars.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+    
+    <script>
+        // Apply the theme before first paint: saved choice, else the OS preference.
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('darkMode'); } catch (e) {}
+            if (saved === 'true' || (saved === null && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark-mode');
+            }
+        })();
+    </script>
+    
+    <script src="https://bmonikraj.github.io/js/site.js" defer></script>
+    
+
+<link rel="stylesheet" href="https://bmonikraj.github.io/vendor/katex/katex.min.css">
+
+
+</head>
+<body>
+    
+
+    <nav class="navbar" id="navbar" aria-label="Main">
+        <div class="nav-container">
+            <a href="https://bmonikraj.github.io" class="nav-brand-mark" aria-label="Home">
+                MRB
+            </a>
+
+            <button type="button" class="nav-toggle" id="mobile-menu" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="https://bmonikraj.github.io" class="nav-link" aria-label="Home"><svg class="icon icon-house" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M575.8 255.5c0 18-15 32.1-32 32.1h-32l.7 160.2c0 2.7-.2 5.4-.5 8.1V472c0 22.1-17.9 40-40 40H456c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1H416 392c-22.1 0-40-17.9-40-40V448 384c0-17.7-14.3-32-32-32H256c-17.7 0-32 14.3-32 32v64 24c0 22.1-17.9 40-40 40H160 128.1c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2H104c-22.1 0-40-17.9-40-40V360c0-.9 0-1.9 .1-2.8V287.6H32c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"/></svg></a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://bmonikraj.github.io/publications" class="nav-link">Publications</a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://bmonikraj.github.io/experience" class="nav-link">Career</a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://bmonikraj.github.io/skills" class="nav-link">Skills and Experience</a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://bmonikraj.github.io/engagements" class="nav-link">Talks &amp; Schools</a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://bmonikraj.github.io/services" class="nav-link">Service &amp; Teaching</a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://bmonikraj.github.io/blog" class="nav-link">Blog</a>
+                </li>
+                
+
+                
+                <li class="nav-item">
+                    <button type="button" class="dark-mode-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                        <span class="moon-icon"><svg class="icon icon-moon" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg></span>
+                        <span class="sun-icon"><svg class="icon icon-sun" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></svg></span>
+                    </button>
+                </li>
+                
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        
+
+
+
+
+<article class="blog-post has-toc">
+    <div class="container">
+        <header class="post-header">
+            <a class="post-back" href="https:&#x2F;&#x2F;bmonikraj.github.io&#x2F;blog&#x2F;">← Blog</a>
+            <h1 class="post-title">Spectral Graph Merging (SGM): From Model Weights to Graph Signals</h1>
+            <p class="post-subtitle">How graph wavelets help combine independently fine-tuned models while reducing interference between tasks.</p>
+
+            
+            <p class="post-authors">
+                <span class="me">Monik Raj Behera</span>, <span>Zhan Su</span>, <span>Prayag Tiwari</span>, <span>Zahra Taghiyarrenani</span>, <span>Yuantao Fan</span>, <span>Thorsteinn S. Rögnvaldsson</span>
+            </p>
+            
+
+            <div class="post-meta">
+                <time class="publication-year" datetime="2026-12-19">19 Dec 2026</time>
+                <span class="publication-venue">ICLR 2027 · Main Track</span>
+                <span class="post-reading">5 min read</span>
+            </div>
+
+            
+            <div class="pub-links post-links">
+                
+                
+                <a href="https:&#x2F;&#x2F;openreview.net&#x2F;forum?id=rq0YmhI2gJ" class="pub-link" target="_blank" rel="noopener noreferrer">Paper</a>
+                
+                
+                
+                <span class="pub-link is-pending" aria-disabled="true">Code <em>(will be released soon)</em></span>
+                
+                
+            </div>
+            
+        </header>
+
+        <div class="post-layout">
+            
+            <nav class="post-toc" aria-label="Contents">
+                <details open>
+                    <summary>Contents</summary>
+                    <ol>
+                        
+                        <li><a href="#walkthrough-of-sgm">Walkthrough of SGM</a>
+                            
+                        </li>
+                        
+                        <li><a href="#the-problem-and-why-it-matters">The Problem and Why It Matters</a>
+                            
+                        </li>
+                        
+                        <li><a href="#the-intuition-behind-graph-frequencies">The Intuition Behind Graph Frequencies</a>
+                            
+                        </li>
+                        
+                        <li><a href="#model-merging-through-graph-wavelets">Model Merging Through Graph Wavelets</a>
+                            
+                        </li>
+                        
+                        <li><a href="#empirical-studies">Empirical Studies</a>
+                            
+                            <ol><li><a href="#how-well-does-sgm-work">How Well Does SGM Work?</a></li><li><a href="#what-makes-sgm-work">What Makes SGM Work?</a></li></ol>
+                            
+                        </li>
+                        
+                        <li><a href="#beyond-model-merging-insights-and-opportunities">Beyond Model Merging: Insights and Opportunities</a>
+                            
+                        </li>
+                        
+                        <li><a href="#citation">Citation</a>
+                            
+                        </li>
+                        
+                    </ol>
+                </details>
+            </nav>
+            
+            <script>
+                (function () {
+                    var d = document.currentScript.previousElementSibling.querySelector("details");
+                    var wide = window.matchMedia("(min-width: 1180px)");
+                    function sync() { d.open = wide.matches; }
+                    sync();
+                    wide.addEventListener("change", sync);
+                })();
+            </script>
+            
+
+            <div class="post-body prose">
+                <blockquote>
+<p><strong>TL;DR</strong> We treat model weight updates as graph signals. Low frequencies capture shared patterns, while higher frequencies capture task-specific changes that may conflict. <strong>Spectral Graph Merging (SGM)</strong> uses graph wavelets to merge these components separately, reducing interference between tasks.</p>
+</blockquote>
+<h2 id="walkthrough-of-sgm">Walkthrough of SGM
+<a class="heading-anchor" href="#walkthrough-of-sgm" aria-label="Link to this section">#</a>
+</h2>
+<figure class="post-figure post-video">
+    <video src="spectral-graph-merging.mp4" poster="spectral-graph-merging.jpg" controls muted playsinline preload="metadata" loop></video>
+    <figcaption>What is SGM and how it works.</figcaption>
+</figure>
+<h2 id="the-problem-and-why-it-matters">The Problem and Why It Matters
+<a class="heading-anchor" href="#the-problem-and-why-it-matters" aria-label="Link to this section">#</a>
+</h2>
+<p>Models fine-tuned from the same pretrained model can develop different skills, such as coding, mathematical reasoning, and instruction following. Model merging aims to combine these skills into a single model without additional training.</p>
+<p>The difference between the fine-tuned weights and the original pretrained weights is called a <strong>task vector</strong>. It represents the changes learned during fine-tuning.</p>
+<p>$$
+\tau_i = W_i - W_{\text{base}}
+$$</p>
+<p>However, weight updates that improve one task can degrade performance on another. This is known as <strong>destructive interference</strong>. The challenge is to identify which parts of these updates can be safely shared and which cause conflicts.</p>
+<p>Solving this problem would allow us to combine independently learned capabilities, reuse existing models, and reduce the computational cost of training and deploying multiple specialized models.</p>
+<h2 id="the-intuition-behind-graph-frequencies">The Intuition Behind Graph Frequencies
+<a class="heading-anchor" href="#the-intuition-behind-graph-frequencies" aria-label="Link to this section">#</a>
+</h2>
+<p>The motivation for this work came from image fusion in signal processing.
+I have had experience with digital image processing and signal processing in my academic courseworks.
+When combining images, we can decompose them into different frequency bands. Low frequencies capture the overall structure, while high frequencies capture finer details, such as edges and textures. Each band can then be combined differently before reconstructing the final image.</p>
+<p>Neural network weights are also matrices. However, unlike pixels in an image, neighboring entries in a weight matrix do not necessarily share a meaningful spatial relationship. Instead, we use the connections between neurons to define this relationship through a graph.</p>
+<p>This allows us to interpret weight updates at different graph frequencies:</p>
+<ul>
+<li>Low frequencies capture smooth variations across connected neurons, which may reflect knowledge shared across tasks.</li>
+<li>High frequencies capture sharper local variations, which may reflect task-specific knowledge and potential conflicts.</li>
+</ul>
+<p>The intuition is simple: <em>if different frequency bands carry different information, why merge them all in the same way?</em></p>
+<h2 id="model-merging-through-graph-wavelets">Model Merging Through Graph Wavelets
+<a class="heading-anchor" href="#model-merging-through-graph-wavelets" aria-label="Link to this section">#</a>
+</h2>
+<p>The key idea is to decompose task vectors into different frequency bands and merge each band separately. <strong>Spectral Graph Merging (SGM)</strong> consists of four steps:</p>
+<ol>
+<li>
+<p><strong>Graph representation.</strong> We construct a shared bipartite graph from the normalized mean task vector, with input and output neurons as nodes. Individual task vectors are represented as signals on this graph.</p>
+</li>
+<li>
+<p><strong>Spectral decomposition.</strong> We apply the Graph Wavelet Transform (GWT) to decompose each task vector into multiple frequency bands, capturing both global structure and local variations.</p>
+</li>
+<li>
+<p><strong>Multi-band merging.</strong> We merge each frequency band separately, combining shared patterns and resolving conflicts through sign agreement and frequency-dependent thresholding.</p>
+</li>
+<li>
+<p><strong>Reconstruction.</strong> We apply the inverse GWT to reconstruct the merged task vector, rescale its energy to preserve the magnitude of the updates, and add it to the pretrained model.</p>
+</li>
+</ol>
+<h2 id="empirical-studies">Empirical Studies
+<a class="heading-anchor" href="#empirical-studies" aria-label="Link to this section">#</a>
+</h2>
+<h3 id="how-well-does-sgm-work">How Well Does SGM Work?
+<a class="heading-anchor" href="#how-well-does-sgm-work" aria-label="Link to this section">#</a>
+</h3>
+<p>We evaluated SGM on language and vision-language models. SGM achieved the highest average performance in every model configuration below.</p>
+<table><thead><tr><th>Benchmark</th><th>Model</th><th style="text-align: right">Best Baseline</th><th style="text-align: right">SGM (Ours)</th><th style="text-align: right">Gain</th></tr></thead><tbody>
+<tr><td>MergeBench</td><td>Gemma-2-2B</td><td style="text-align: right">38.10%</td><td style="text-align: right"><strong>41.30%</strong></td><td style="text-align: right">+3.20</td></tr>
+<tr><td>MergeBench</td><td>Gemma-2-2B-IT</td><td style="text-align: right">52.70%</td><td style="text-align: right"><strong>54.80%</strong></td><td style="text-align: right">+2.10</td></tr>
+<tr><td>MergeBench</td><td>Llama-3.2-3B</td><td style="text-align: right">38.70%</td><td style="text-align: right"><strong>42.50%</strong></td><td style="text-align: right">+3.80</td></tr>
+<tr><td>MergeBench</td><td>Llama-3.2-3B-Instruct</td><td style="text-align: right">61.70%</td><td style="text-align: right"><strong>65.20%</strong></td><td style="text-align: right">+3.50</td></tr>
+<tr><td>OptMerge</td><td>Qwen2-VL-7B</td><td style="text-align: right">63.30%</td><td style="text-align: right"><strong>63.72%</strong></td><td style="text-align: right">+0.42</td></tr>
+</tbody></table>
+<p><em>Gains are measured in percentage points against the strongest competing method for each model.</em></p>
+<p><strong>Key takeaway.</strong>
+SGM delivers its largest gains on language models, improving average accuracy by 2.1 to 3.8 percentage points over the strongest baselines.</p>
+<h3 id="what-makes-sgm-work">What Makes SGM Work?
+<a class="heading-anchor" href="#what-makes-sgm-work" aria-label="Link to this section">#</a>
+</h3>
+<p>We conducted an ablation study on Llama-3.2-3B-Instruct to understand how each component contributes to merging performance.</p>
+<table><thead><tr><th>Component</th><th>Configuration</th><th style="text-align: right">Avg. Accuracy</th><th style="text-align: right">Change</th></tr></thead><tbody>
+<tr><td><strong>Full SGM</strong></td><td><strong>All components</strong></td><td style="text-align: right"><strong>65.20%</strong></td><td style="text-align: right">—</td></tr>
+<tr><td>Graph topology</td><td>Identity graph</td><td style="text-align: right">61.53%</td><td style="text-align: right">−3.67</td></tr>
+<tr><td></td><td>Random graph</td><td style="text-align: right">61.78%</td><td style="text-align: right">−3.42</td></tr>
+<tr><td></td><td>Base-model graph</td><td style="text-align: right">62.08%</td><td style="text-align: right">−3.12</td></tr>
+<tr><td>Frequency bands</td><td>Low frequencies only</td><td style="text-align: right">62.97%</td><td style="text-align: right">−2.23</td></tr>
+<tr><td></td><td>Highest frequencies only</td><td style="text-align: right">60.84%</td><td style="text-align: right">−4.36</td></tr>
+<tr><td>Band merging</td><td>DARE</td><td style="text-align: right">62.71%</td><td style="text-align: right">−2.49</td></tr>
+<tr><td></td><td>Element-wise maximum</td><td style="text-align: right">63.21%</td><td style="text-align: right">−1.99</td></tr>
+<tr><td></td><td>Element-wise mean</td><td style="text-align: right">63.00%</td><td style="text-align: right">−2.20</td></tr>
+<tr><td>Energy rescaling</td><td>Disabled</td><td style="text-align: right">63.54%</td><td style="text-align: right">−1.66</td></tr>
+</tbody></table>
+<p><em>Changes are measured in percentage points relative to full SGM.</em></p>
+<p><strong>Key findings</strong></p>
+<ul>
+<li><strong>Graph structure matters.</strong> Replacing the task-derived graph reduces performance by over 3 percentage points.</li>
+<li><strong>Multiple frequency bands matter.</strong> Keeping only one frequency band reduces performance by up to 4.36 percentage points.</li>
+<li><strong>How we merge matters.</strong> Alternative merging strategies and removing energy rescaling consistently reduce performance.</li>
+</ul>
+<p>These results suggest that both the graph structure and the information across multiple frequency bands contribute to SGM's performance.</p>
+<h2 id="beyond-model-merging-insights-and-opportunities">Beyond Model Merging: Insights and Opportunities
+<a class="heading-anchor" href="#beyond-model-merging-insights-and-opportunities" aria-label="Link to this section">#</a>
+</h2>
+<p>The results show that the structure of weight updates matters. By separating and merging task vectors across graph frequencies, SGM reduces interference and improves performance across language and vision-language models.</p>
+<p>This opens several directions for <em>potential</em> future research and practical applications:</p>
+<ul>
+<li><strong>Adaptive model merging.</strong> Learn which frequency bands to preserve, suppress, or combine based on task compatibility.</li>
+<li><strong>Federated learning.</strong> Combine models trained on heterogeneous data across hospitals, banks, and edge devices without sharing raw data.</li>
+<li><strong>Continual learning.</strong> Update coding assistants with new frameworks while preserving previously learned skills.</li>
+<li><strong>Modular foundation models.</strong> Combine independently fine-tuned experts in mathematics, coding, and scientific reasoning.</li>
+<li><strong>Decentralized AI.</strong> Enable autonomous agents to exchange and integrate learned capabilities through peer-to-peer model merging.</li>
+<li><strong>AI safety and alignment.</strong> Integrate safety-related updates while preserving reasoning capabilities and domain expertise.</li>
+<li><strong>Model interpretability.</strong> Investigate which spectral components encode shared knowledge, specialization, and conflicting behaviors.</li>
+</ul>
+<p>These directions lead to a broader research question: <strong>Can we use the spectral structure of neural networks to understand how knowledge is represented, combined, and transferred across models?</strong></p>
+<h2 id="citation">Citation
+<a class="heading-anchor" href="#citation" aria-label="Link to this section">#</a>
+</h2>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="bibtex"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;">[To be updated]</span></span></code></pre>
+            </div>
+        </div>
+
+        <footer class="post-footer">
+            <a class="post-back" href="https:&#x2F;&#x2F;bmonikraj.github.io&#x2F;blog&#x2F;">← All posts</a>
+        </footer>
+    </div>
+</article>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Monik Raj Behera. <br> Built with <a href="https://www.getzola.org/">Zola</a>.</p>
+        </div>
+    </footer>
+
+    
+
+<script src="https://bmonikraj.github.io/vendor/katex/katex.min.js" defer></script>
+<script src="https://bmonikraj.github.io/vendor/katex/auto-render.min.js" defer></script>
+<script src="https://bmonikraj.github.io/js/math.js" defer></script>
+
+<script src="https://bmonikraj.github.io/js/video.js" defer></script>
+
+</body>
+</html>
