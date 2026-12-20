@@ -190,6 +190,17 @@
   }
 
   @media (min-width: 1180px) {
+    // Always open in the sidebar: the heading is a label, not a toggle.
+    summary {
+      cursor: default;
+      pointer-events: none;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+    }
+
     details {
       position: sticky;
       top: calc(var(--nav-height) + 1.5rem);

@@ -150,6 +150,43 @@ a.pub-title:hover {
   margin: 0 auto;
 }
 
+// A post card with a thumbnail (templates/blog.html): image left, text right;
+// stacked on small screens.
+.blog-entry.has-thumb {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+.blog-thumb {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  // White behind the image: figures are usually drawn on white, and an image of a
+  // different shape than 16:9 is shown whole (contain) rather than cropped.
+  background-color: #FFFFFF;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.03);
+  }
+}
+
 .blog-summary {
   margin: 0.15rem 0 0;
   font-size: 0.9rem;

@@ -33,6 +33,7 @@
         {% if pub.number %}<span class="publication-track">{{ pub.number }}{% if pub.status_label %} · {{ pub.status_label }}{% endif %}</span>{% endif %}
         <span class="pub-links">
             {% if pub.url %}<a href="{{ pub.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ link_label }}: {{ pub.title }}">{{ link_label }}</a>{% endif %}
+            {% if pub.blog %}<a href="{{ get_url(path=pub.blog) }}" aria-label="Blog post: {{ pub.title }}">Blog</a>{% endif %}
             {% if pub.pdf_url %}<a href="{{ pub.pdf_url }}" target="_blank" rel="noopener noreferrer" aria-label="PDF: {{ pub.title }}">PDF</a>{% endif %}
             {% if pub.code_url %}<a href="{{ pub.code_url }}" target="_blank" rel="noopener noreferrer" aria-label="Code: {{ pub.title }}">Code</a>{% endif %}
             {% if pub.project_url %}<a href="{{ pub.project_url }}" target="_blank" rel="noopener noreferrer" aria-label="Project page: {{ pub.title }}">Project</a>{% endif %}

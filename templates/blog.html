@@ -2,19 +2,45 @@
 
 {% block page_class %}page-blog{% endblock page_class %}
 
+{#- Each post card can show a thumbnail. It is extra.thumbnail from the post's front
+    matter (a file in the post folder, e.g. "figure.png") if set; otherwise the first
+    .jpg/.jpeg/.png/.webp file in the post folder, such as a video's poster image.
+    Set extra.thumbnail = false to show none. -#}
 {% block section_body %}
 <div class="blog-list">
     {% if section.pages %}
     <ol class="pub-list pub-card">
         {% for post in section.pages %}
         {% set link = post.extra.external_url | default(value=post.permalink) %}
-        <li class="pub-entry blog-entry">
-            <a class="pub-title" href="{{ link }}"{% if post.extra.external_url %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ post.title }}</a>
-            <div class="publication-meta">
-                <time class="publication-year" datetime="{{ post.date }}">{{ post.date | date(format="%d %b %Y") }}</time>
-                {% if post.extra.external_url %}<span class="publication-track">External ↗</span>{% endif %}
+        {% set external = post.extra.external_url is defined %}
+
+        {% set_global thumb = "" %}
+        {% if post.extra.thumbnail is defined %}
+            {% if post.extra.thumbnail %}{% set_global thumb = post.permalink ~ post.extra.thumbnail %}{% endif %}
+        {% else %}
+            {% for a in post.assets %}
+                {% set lower = a | lower %}
+                {% if thumb == "" and (lower is ending_with(".jpg") or lower is ending_with(".jpeg") or lower is ending_with(".png") or lower is ending_with(".webp")) %}
+                    {% set_global thumb = get_url(path=a) %}
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+
+        <li class="pub-entry blog-entry{% if thumb %} has-thumb{% endif %}">
+            {% if thumb %}
+            <a class="blog-thumb" href="{{ link }}" tabindex="-1" aria-hidden="true"{% if external %} target="_blank" rel="noopener noreferrer"{% endif %}>
+                <img src="{{ thumb }}" alt="" loading="lazy">
+            </a>
+            {% endif %}
+            <div class="blog-entry-text">
+                <a class="pub-title" href="{{ link }}"{% if external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ post.title }}</a>
+                <div class="publication-meta">
+                    <time class="publication-year" datetime="{{ post.date }}">{{ post.date | date(format="%d %b %Y") }}</time>
+                    {% if post.extra.venue %}<span class="publication-venue">{{ post.extra.venue }}</span>{% endif %}
+                    {% if external %}<span class="publication-track">External ↗</span>{% endif %}
+                </div>
+                {% if post.description %}<p class="blog-summary">{{ post.description }}</p>{% endif %}
             </div>
-            {% if post.description %}<p class="blog-summary">{{ post.description }}</p>{% endif %}
         </li>
         {% endfor %}
     </ol>

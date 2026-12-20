@@ -77,6 +77,18 @@
                     </ol>
                 </details>
             </nav>
+            {# Wide screens: the list sits in the sidebar, always open (the toggle is
+               hidden in sass/_blog.scss). Narrow screens: it sits above the post, so it
+               starts collapsed and opens on tap. Runs inline to avoid a flash. #}
+            <script>
+                (function () {
+                    var d = document.currentScript.previousElementSibling.querySelector("details");
+                    var wide = window.matchMedia("(min-width: 1180px)");
+                    function sync() { d.open = wide.matches; }
+                    sync();
+                    wide.addEventListener("change", sync);
+                })();
+            </script>
             {% endif %}
 
             <div class="post-body prose">
@@ -97,4 +109,5 @@
 <script src="{{ get_url(path="vendor/katex/auto-render.min.js") }}" defer></script>
 <script src="{{ get_url(path="js/math.js") }}" defer></script>
 {% endif %}
+<script src="{{ get_url(path="js/video.js") }}" defer></script>
 {% endblock scripts %}

@@ -12,6 +12,8 @@
 #   venue_short, track_short  optional: concise labels shown in lists, e.g. "NeurIPS" and "ODI Workshop"
 #   equal_contribution  optional: how many of the first authors contributed equally (marked with †)
 #   volume, pages, abstract, pdf_url, code_url, project_url  -- optional
+#   blog        optional: this site's blog post about the paper, as its content path,
+#               e.g. "@/blog/spectral-graph-merging/index.md". Shown as a "Blog" link.
 #   selected    true to also list the paper under "Selected Publications" on the home page
 
 [[publication]]
@@ -184,3 +186,4 @@ venue_type = "conference"
 track_short = "Main Track"
 abstract = "Model merging often suffers from destructive interference arising from conflicting parameter updates across tasks. Prior work has proposed various methods in Euclidean parameter space to mitigate this issue. However, it remains unclear how to identify which components of the parameters cause interference and which can be safely shared. To address this, we study model merging with graph signal processing and propose a novel model merging method, Spectral Graph Merging (SGM), based on a multi-resolution merging process. By viewing weight matrices as bipartite neuron-interaction graphs, we apply graph wavelet transformation to decompose the task vectors into low-frequency components capturing shared global structure and higher-frequency components associated with task-specific conflicts. SGM then reduces the interference in the high-frequency components while aggregating the low-frequency components. Evaluation results on MergeBench and OptMerge benchmarks demonstrate that SGM outperforms state-of-the-art merging methods on both benchmarks, while maintaining robust reasoning and safety under highly conflicting task combinations. Our results also indicate that exploiting spectral structure in weight space provides a principled and effective mechanism for mitigating destructive interference in large-scale model merging."
 url = "https://openreview.net/forum?id=rq0YmhI2gJ"
+blog = "@/blog/spectral-graph-merging/index.md"

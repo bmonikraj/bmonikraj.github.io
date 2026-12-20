@@ -13,7 +13,8 @@ authors = [
     "Thorsteinn S. Rögnvaldsson",
 ]
 venue = "ICLR 2027 · Main Track"
-reading_time = 4   # prose is ~740 words; the algorithm's LaTeX inflates Zola's count
+thumbnail = "thumbnail.png"   # blog list image; the video keeps its own poster
+reading_time = 5   # prose is ~740 words; the algorithm's LaTeX inflates Zola's count
 links = [
     { name = "Paper", url = "https://openreview.net/forum?id=rq0YmhI2gJ" },
     { name = "Code", note = "will be released soon" },
@@ -22,6 +23,10 @@ links = [
 
 > **TL;DR** We treat model weight updates as graph signals. Low frequencies capture shared patterns, while higher frequencies capture task-specific changes that may conflict. **Spectral Graph Merging (SGM)** uses graph wavelets to merge these components separately, reducing interference between tasks.
 
+## Walkthrough of SGM
+
+{{ video(src="spectral-graph-merging.mp4", poster="spectral-graph-merging.jpg", caption="What is SGM and how it works.") }}
+
 ## The Problem and Why It Matters
 
 Models fine-tuned from the same pretrained model can develop different skills, such as coding, mathematical reasoning, and instruction following. Model merging aims to combine these skills into a single model without additional training.
@@ -29,7 +34,7 @@ Models fine-tuned from the same pretrained model can develop different skills, s
 The difference between the fine-tuned weights and the original pretrained weights is called a **task vector**. It represents the changes learned during fine-tuning.
 
 $$
-\tau_i = \theta_i - \theta_{\text{base}}
+\tau_i = W_i - W_{\text{base}}
 $$
 
 However, weight updates that improve one task can degrade performance on another. This is known as **destructive interference**. The challenge is to identify which parts of these updates can be safely shared and which cause conflicts.
@@ -61,15 +66,11 @@ The key idea is to decompose task vectors into different frequency bands and mer
 
 4. **Reconstruction.** We apply the inverse GWT to reconstruct the merged task vector, rescale its energy to preserve the magnitude of the updates, and add it to the pretrained model.
 
-## SGM in 80 seconds
-
-{{ video(src="spectral-graph-merging.mp4", poster="spectral-graph-merging.jpg", caption="SGM end to end. The matrices are toy examples; the equations are the paper's.") }}
-
 ## Empirical Studies
 
 ### How Well Does SGM Work?
 
-We evaluated SGM across language, vision-language, and vision models. SGM achieved the highest average performance in all eight model configurations reported in the paper.
+We evaluated SGM on language and vision-language models. SGM achieved the highest average performance in every model configuration below.
 
 | Benchmark | Model | Best Baseline | SGM (Ours) | Gain |
 |---|---|---:|---:|---:|
@@ -78,14 +79,11 @@ We evaluated SGM across language, vision-language, and vision models. SGM achiev
 | MergeBench | Llama-3.2-3B | 38.70% | **42.50%** | +3.80 |
 | MergeBench | Llama-3.2-3B-Instruct | 61.70% | **65.20%** | +3.50 |
 | OptMerge | Qwen2-VL-7B | 63.30% | **63.72%** | +0.42 |
-| CLIP | ViT-B/32 | 83.71% | **83.94%** | +0.23 |
-| CLIP | ViT-B/16 | 87.33% | **87.39%** | +0.06 |
-| CLIP | ViT-L/14 | 91.20% | **91.21%** | +0.01 |
 
 *Gains are measured in percentage points against the strongest competing method for each model.*
 
 **Key takeaway.** 
-SGM delivers its largest gains on language models, improving average accuracy by 2.1 to 3.8 percentage points over the strongest baselines. Gains are smaller on vision-language and vision models, possibly due to more changes (task vector) in language models.
+SGM delivers its largest gains on language models, improving average accuracy by 2.1 to 3.8 percentage points over the strongest baselines.
 
 ### What Makes SGM Work?
 
@@ -116,7 +114,7 @@ These results suggest that both the graph structure and the information across m
 
 ## Beyond Model Merging: Insights and Opportunities
 
-The results show that the structure of weight updates matters. By separating and merging task vectors across graph frequencies, SGM reduces interference and improves performance across language, vision, and vision-language models.
+The results show that the structure of weight updates matters. By separating and merging task vectors across graph frequencies, SGM reduces interference and improves performance across language and vision-language models.
 
 This opens several directions for *potential* future research and practical applications:
 
